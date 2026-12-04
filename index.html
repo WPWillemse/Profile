@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Wouter Willemse: personality, cognition, experience, strengths and ideal role, from five assessments and his work record.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Wouter Willemse Profile</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a controlled-document "profile app" — sticky section rail, panels in one column with two- and three-up chart grids; every chart is inline SVG with hover tooltips, filters and expandable cards. */
+:root{
+  --bg:#F2F4F6; --surface:#FFFFFF; --sunk:#EBEEF1; --ink:#12171D; --muted:#58646F; --faint:#8C96A0; --line:#DDE2E7;
+  --accent:#1D58C9; --accent-2:#7FA0E6; --accent-soft:#E4ECFA; --hi:#1E8A5B; --hi-soft:#DFF1E8; --mid:#B47610; --mid-soft:#F6ECD8; --lo:#B4442F; --lo-soft:#F6E2DD;
+  --shadow:0 10px 28px -14px rgba(18,23,29,.35); --tipbg:#12171D; --tipfg:#F2F4F6;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif; --f-body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1014; --surface:#141A20; --sunk:#1B232B; --ink:#E6EBEF; --muted:#9AA6B1; --faint:#6D7984; --line:#27313B;
+  --accent:#7AA3FF; --accent-2:#3E5F9E; --accent-soft:#1A2943; --hi:#4FC08E; --hi-soft:#15302A; --mid:#E1A94A; --mid-soft:#332915; --lo:#EF7E67; --lo-soft:#3A201B;
+  --shadow:0 12px 30px -14px rgba(0,0,0,.7); --tipbg:#E6EBEF; --tipfg:#0C1014; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1014; --surface:#141A20; --sunk:#1B232B; --ink:#E6EBEF; --muted:#9AA6B1; --faint:#6D7984; --line:#27313B;
+  --accent:#7AA3FF; --accent-2:#3E5F9E; --accent-soft:#1A2943; --hi:#4FC08E; --hi-soft:#15302A; --mid:#E1A94A; --mid-soft:#332915; --lo:#EF7E67; --lo-soft:#3A201B;
+  --shadow:0 12px 30px -14px rgba(0,0,0,.7); --tipbg:#E6EBEF; --tipfg:#0C1014; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);font-stretch:112%;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:800;line-height:1.02}
+h2{font-size:1.5rem;font-weight:750;line-height:1.15}
+h3{font-size:1rem;font-weight:700;line-height:1.3}
+p{margin:0;text-wrap:pretty}
+p,li,dd,td,summary,.why,.lbl{overflow-wrap:break-word}
+.tile .lbl,.tile .why,h3{hyphens:auto}
+.eyebrow,.chip,.num,.src{font-family:var(--f-mono)}
+.eyebrow{font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+button{font:inherit;color:inherit}
+
+#progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:0;background:var(--accent);z-index:20;transition:width .1s linear}
+#tip{position:fixed;z-index:30;max-width:280px;padding:9px 11px;border-radius:9px;background:var(--tipbg);color:var(--tipfg);font-size:.8rem;line-height:1.4;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;box-shadow:var(--shadow)}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font-family:var(--f-display);font-stretch:108%;font-size:.88rem;margin-bottom:2px}
+
+.shell{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 64px}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 18px);align-self:start;display:flex;flex-direction:column;gap:16px}
+.doc{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;font-family:var(--f-mono);font-size:.7rem;color:var(--muted);line-height:1.75}
+.doc b{color:var(--ink);font-weight:500}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);padding:7px 10px;border-radius:8px;font-size:.88rem;transition:background .15s,color .15s}
+.nav a span{font-family:var(--f-mono);font-size:.68rem;color:var(--faint);width:18px}
+.nav a:hover{background:var(--sunk);color:var(--ink)}
+.nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav a.on span{color:var(--accent)}
+.hint{font-size:.72rem;color:var(--faint);line-height:1.5}
+main{display:flex;flex-direction:column;gap:20px;min-width:0}
+section{scroll-margin-top:18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);display:flex;flex-direction:column;gap:20px;min-width:0}
+.head{display:flex;flex-direction:column;gap:6px}
+.head p{color:var(--muted);max-width:70ch}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.box{border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.sunk{background:var(--sunk);border-color:transparent}
+.muted{color:var(--muted)} .small{font-size:.84rem} .tiny{font-size:.76rem}
+ul.clean{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
+ul.clean li{position:relative;padding-left:18px}
+ul.clean li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--accent)}
+ul.clean.good li::before{background:var(--hi)} ul.clean.warn li::before{background:var(--mid)} ul.clean.bad li::before{background:var(--lo)}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:.68rem;padding:3px 8px;border-radius:999px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.chip.hi{background:var(--hi-soft);color:var(--hi)} .chip.mid{background:var(--mid-soft);color:var(--mid)} .chip.lo{background:var(--lo-soft);color:var(--lo)} .chip.ac{background:var(--accent-soft);color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:5px 12px;border-radius:999px;cursor:pointer;font-size:.8rem;transition:all .15s}
+.seg:hover{color:var(--ink);border-color:var(--faint)}
+.seg[aria-pressed="true"],.seg[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+.lift{transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+.lift:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--faint)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center}
+.hero .lede{font-size:1.06rem;color:var(--muted);max-width:58ch}
+.idlist{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:6px 0 0;font-size:.86rem}
+.idlist dt{font-family:var(--f-mono);font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;padding-top:3px}
+.idlist dd{margin:0}
+.radarbox{display:flex;flex-direction:column;align-items:center;gap:8px}
+.radarbox{width:100%}
+.radarbox svg{max-width:440px}
+
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.tile{border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:3px;min-width:0;background:var(--surface);cursor:pointer;text-align:left;width:100%}
+.tile .big{font-family:var(--f-display);font-stretch:118%;font-weight:800;font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
+.tile .big small{font-size:.85rem;font-weight:600;color:var(--muted)}
+.tile .lbl{font-size:.86rem;font-weight:600;margin-top:4px}
+.tile .src{font-size:.66rem;color:var(--faint)}
+.tile .why{font-size:.78rem;line-height:1.4;color:var(--muted);margin-top:4px}
+.tile .foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.tile .plus{font-family:var(--f-mono);font-size:.9rem;color:var(--faint);transition:transform .2s}
+.tile[aria-expanded="true"] .plus{transform:rotate(45deg);color:var(--accent)}
+.tile .more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.tile .more>div{overflow:hidden;font-size:.78rem;line-height:1.45;color:var(--ink)}
+.tile[aria-expanded="true"] .more{grid-template-rows:1fr}
+.tile[aria-expanded="true"] .more>div{padding-top:10px;margin-top:8px;border-top:1px dashed var(--line)}
+.quote{font-family:var(--f-display);font-stretch:106%;font-size:1.18rem;font-weight:650;line-height:1.4;border-left:3px solid var(--accent);padding-left:16px;max-width:64ch}
+
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--sunk)}
+tbody tr{transition:background .15s}
+tbody tr:hover{background:var(--accent-soft)}
+tr:last-child td{border-bottom:0}
+td.c,th.c{text-align:center}
+.mx td{min-width:120px}
+.mx .cell{display:flex;gap:8px;align-items:flex-start}
+.mx .cell i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:4px;background:var(--hi)}
+.mx .cell i.m{background:var(--mid)} .mx .cell i.l{background:var(--lo)}
+.pips{display:inline-flex;gap:3px}
+.pips b{width:10px;height:10px;border-radius:3px;background:var(--line)}
+.pips b.on{background:var(--hi)} .pips.mid b.on{background:var(--mid)}
+
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:var(--muted);font-family:var(--f-mono);font-size:11px}
+.chart .lab{fill:var(--ink);font-family:var(--f-body);font-size:12.5px}
+.chart .labb{fill:var(--ink);font-family:var(--f-body);font-size:13px;font-weight:600}
+.chart .val{fill:var(--ink);font-weight:500}
+.chart .cap{fill:var(--faint);font-size:10px;letter-spacing:.06em}
+.chart [data-tip]{cursor:pointer;outline:none}
+.chart .row{transition:opacity .2s}
+.chart .row:hover .mk,.chart .mk:hover,.chart .row:focus .mk{filter:brightness(1.15)}
+.chart .row:hover .hl,.chart .row:focus .hl{fill:var(--accent-soft)}
+.chart.dim .row{opacity:.3}
+.chart.dim .row.keep{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.78rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.gauges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gauge{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;border-radius:10px;padding:6px 2px;cursor:pointer;transition:background .15s,transform .15s}
+.gauge:hover,.gauge:focus{background:var(--sunk);transform:scale(1.04)}
+.gauge svg{width:100%;max-width:86px;height:auto;aspect-ratio:1}
+.gauge span{font-size:.76rem;color:var(--muted);line-height:1.3}
+.scroll{overflow-x:auto}
+.scroll svg{min-width:640px}
+.scroll{margin-inline:-4px;padding-inline:4px}
+
+@keyframes growX{from{transform:scaleX(0)}}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes ring{from{stroke-dashoffset:var(--c)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.gx{transform-box:fill-box;animation:growX .7s cubic-bezier(.2,.7,.2,1) both}
+.pop{transform-box:fill-box;transform-origin:center;animation:pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+.ringa{animation:ring 1s cubic-bezier(.2,.7,.2,1) both}
+.radarshape{transform-box:view-box;transform-origin:180px 168px;animation:pop .8s cubic-bezier(.2,.8,.2,1) both}
+.fade{animation:fadeUp .5s ease both}
+
+.room{display:grid;grid-template-columns:150px minmax(0,1fr) 52px;gap:12px;align-items:center;padding:6px 8px;border-radius:10px;transition:background .15s;cursor:pointer}
+.room:hover,.room.you{background:var(--sunk)}
+.dots{display:grid;grid-template-columns:repeat(50,minmax(0,1fr));gap:2px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line);max-width:100%;transition:transform .15s,background .3s}
+.dots i.f{background:var(--accent-2)}
+.dots i.me{background:var(--lo);box-shadow:0 0 0 2px var(--lo-soft)}
+.room:hover .dots i.me{transform:scale(1.8)}
+.dots i.you{background:var(--hi)!important;transform:scale(1.7)}
+
+.fit{display:block;border-bottom:1px solid var(--line)}
+.fit:last-child{border-bottom:0}
+.fit summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 140px 36px;gap:12px;align-items:center;padding:9px 6px;cursor:pointer;border-radius:8px;transition:background .15s}
+.fit summary::-webkit-details-marker{display:none}
+.fit summary:hover{background:var(--sunk)}
+.fit .detail{padding:0 6px 12px;font-size:.8rem;color:var(--muted);animation:fadeUp .25s ease both}
+.fitgroup{font-family:var(--f-mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);padding:12px 6px 0}
+.bar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:99px;transform-origin:left;animation:growX .8s cubic-bezier(.2,.7,.2,1) both}
+.item{border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 6px;cursor:pointer;border-radius:8px;transition:background .15s}
+.item summary::-webkit-details-marker{display:none}
+.item summary:hover{background:var(--sunk)}
+.item summary div{display:flex;flex-direction:column;gap:2px}
+.item .detail{padding:0 6px 12px;font-size:.8rem;animation:fadeUp .25s ease both}
+.caret{font-family:var(--f-mono);color:var(--faint);transition:transform .2s;display:inline-block;margin-left:8px}
+details[open] .caret{transform:rotate(90deg);color:var(--accent)}
+.slider{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.slider input{flex:1;min-width:160px;accent-color:var(--accent)}
+footer{color:var(--faint);font-size:.76rem;text-align:center;padding-top:6px}
+.viewbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.viewbar .seg{padding:6px 14px}
+body.quick main>section:not(#quick),body.quick footer,body.quick .nav,body.quick .hint{display:none}
+.qstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.qstat{background:var(--sunk);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.qstat b{font-family:var(--f-display);font-stretch:116%;font-weight:800;font-size:1.35rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.qstat span{font-size:.74rem;color:var(--muted);line-height:1.3}
+.qroles{display:flex;flex-direction:column;gap:8px}
+.qrole{display:grid;grid-template-columns:minmax(0,1fr) 90px 28px;gap:10px;align-items:center;font-size:.84rem}
+ol.rank{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;counter-reset:r}
+ol.rank li{display:flex;gap:8px;align-items:center;counter-increment:r}
+ol.rank li::before{content:counter(r);flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:.68rem;background:var(--accent-soft);color:var(--accent)}
+ol.rank li:first-child::before{background:var(--accent);color:var(--surface)}
+.mini{display:flex;flex-direction:column;gap:6px;min-width:0}
+@media (max-width:1060px){.qstats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.qstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media (max-width:1060px){.g4,.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .shell{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:10px 48px}
+  .rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)))}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+  .doc,.hint{display:none}
+  .nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+  .nav a{white-space:nowrap;padding:6px 10px} .nav a span{display:none}
+  .hero,.g2{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){.dots{grid-template-columns:repeat(25,minmax(0,1fr))}.room{grid-template-columns:minmax(0,1fr) 44px}.room .rl{grid-column:1/-1}.fit summary{grid-template-columns:minmax(0,1fr) 70px 30px}.gauges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.archgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start}
+.archlist{display:flex;flex-direction:column;gap:8px}
+.arch{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;text-align:left;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.arch:hover{border-color:var(--faint);transform:translateX(2px)}
+.arch[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.arch b{font-size:.9rem}
+.arch .pct{font-family:var(--f-display);font-stretch:116%;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.arch .d{grid-column:1/-1;font-size:.76rem;color:var(--muted);line-height:1.35}
+.arch .bar{grid-column:1/-1}
+.wkkey{display:flex;flex-wrap:wrap;gap:6px}
+.wkkey button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:4px 10px;font-size:.76rem;cursor:pointer;transition:all .15s}
+.wkkey button i{width:10px;height:10px;border-radius:3px}
+.wkkey button[aria-pressed="true"]{color:var(--ink);border-color:var(--faint)}
+.wkkey button:hover{color:var(--ink)}
+#c-week .blk{transition:opacity .2s}
+#c-week.dim .blk{opacity:.18}
+#c-week.dim .blk.keep{opacity:1}
+@media (max-width:860px){.archgrid{grid-template-columns:minmax(0,1fr)}}
+
+.cskpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cskpi .k{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0;cursor:pointer}
+.cskpi .k b{font-family:var(--f-display);font-stretch:116%;font-weight:800;font-size:1.45rem;line-height:1.1;color:var(--accent);font-variant-numeric:tabular-nums}
+.cskpi .k span{font-size:.76rem;color:var(--muted);line-height:1.3}
+.cslog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.cs{border:1px solid var(--line);border-radius:10px;transition:border-color .15s,box-shadow .15s}
+.cs:hover{border-color:var(--faint);box-shadow:var(--shadow)}
+.cs summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:11px 12px;cursor:pointer}
+.cs summary::-webkit-details-marker{display:none}
+.cs summary b{font-size:.86rem;line-height:1.35}
+.cs .area{font-family:var(--f-mono);font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:999px;white-space:nowrap;margin-top:1px}
+.cs .detail{padding:0 12px 12px;font-size:.8rem;color:var(--muted);line-height:1.5;animation:fadeUp .25s ease both}
+.cs .detail .imp{display:block;margin-top:6px;color:var(--ink)}
+@media (max-width:1060px){.cskpi{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.cslog{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.cskpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<div id="progress" aria-hidden="true"></div>
+<div id="tip" role="tooltip"></div>
+<div class="shell" lang="en">
+  <aside class="rail" aria-label="Sections">
+    <div class="doc"><b>WW-PRF-001</b> · Rev F<br>Issued 2026-12-03<br>Sources: 5 assessments + CV<br>Status: <b>Released</b></div>
+    <nav class="nav" id="nav">
+      <a href="#overview"><span>01</span>Overview</a>
+      <a href="#signature"><span>02</span>Signature traits</a>
+      <a href="#personality"><span>03</span>Personality</a>
+      <a href="#thinking"><span>04</span>Thinking</a>
+      <a href="#experience"><span>05</span>Experience</a>
+      <a href="#strengths"><span>06</span>Strengths and gaps</a>
+      <a href="#thrive"><span>07</span>Where he thrives</a>
+      <a href="#compare"><span>08</span>Comparisons</a>
+      <a href="#growth"><span>09</span>Growth</a>
+      <a href="#sources"><span>10</span>Sources</a>
+    </nav>
+    <p class="hint">Hover or tap any chart mark for detail. Cards with + open for more.</p>
+  </aside>
+
+  <main>
+  <div class="viewbar"><span class="eyebrow" id="viewlabel">Full report · 10 sections</span>
+    <div class="toolbar" role="group" aria-label="Report view"><button class="seg" id="v-full" aria-pressed="true">Full report</button><button class="seg" id="v-quick" aria-pressed="false">Quick view</button></div></div>
+
+  <section id="quick" class="panel" hidden>
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end">
+      <div class="head"><span class="eyebrow">Quick view · one-screen summary</span><h2>Wouter Willemse</h2>
+        <p>Industrialisation Technician at CubeSpace Satellite Systems. A driven, calm, independent builder who turns messy technical work into running systems, with a direct style that can come across as blunt.</p></div>
+      <div class="chips"><span class="chip ac">5 assessments agree</span><span class="chip hi">Founder archetype · 86% fit</span></div>
+    </div>
+    <div class="qstats">
+      <div class="qstat"><b>99th</b><span>Conscientiousness</span></div>
+      <div class="qstat"><b>99th</b><span>Openness</span></div>
+      <div class="qstat"><b>93%</b><span>Calmer than the population</span></div>
+      <div class="qstat"><b>Top 5%</b><span>Numeric reasoning</span></div>
+      <div class="qstat"><b>5/5</b><span>Work complexity level</span></div>
+      <div class="qstat"><b>3rd</b><span>Agreeableness: very direct</span></div>
+    </div>
+    <div class="grid g3">
+      <div class="box sunk"><span class="eyebrow">Best at</span><ul class="clean good small"><li>Driving hard problems to a finished result</li><li>Finding the constraint and redesigning around it</li><li>Staying calm and decisive in a crisis</li></ul></div>
+      <div class="box sunk"><span class="eyebrow">Watch for</span><ul class="clean warn small"><li>Bluntness and impatience</li><li>Loose briefs when delegating</li><li>Skipping detail and rules he doesn't rate</li></ul></div>
+      <div class="box sunk"><span class="eyebrow">Thrives in</span><ul class="clean small"><li>Building new products, lines or companies</li><li>Autonomy with clear goals and a fast pace</li><li>Competent teams and an honest, focused manager</li></ul></div>
+    </div>
+    <div class="grid g2">
+      <div class="box"><h3>Best-fit roles</h3><div class="qroles">
+        <div class="qrole"><span>Operations or industrialisation lead</span><div class="bar"><b style="width:93%;background:var(--hi)"></b></div><span class="num">93</span></div>
+        <div class="qrole"><span>New product / hardware design engineer</span><div class="bar"><b style="width:90%;background:var(--hi)"></b></div><span class="num">90</span></div>
+        <div class="qrole"><span>Founder or general manager</span><div class="bar"><b style="width:88%;background:var(--hi)"></b></div><span class="num">88</span></div>
+      </div></div>
+      <div class="box"><h3>Working with him</h3><ul class="clean small"><li>Give him the goal, not the method</li><li>Bring evidence, not authority</li><li>Keep the work stretching; he disengages on routine</li><li>Pair him with someone who owns detail and sign-off</li></ul></div>
+    </div>
+    <div class="toolbar"><button class="seg" id="q-open" aria-pressed="false">Read the full report</button></div>
+  </section>
+
+  <section id="overview" class="panel">
+    <div class="hero">
+      <div class="head fade" style="gap:12px">
+        <span class="eyebrow">Personal profile · Engineering and operations</span>
+        <h1>Wouter Willemse</h1>
+        <p class="lede">A driven, calm, strongly independent builder who turns messy technical work into running systems. Five separate assessments agree on the core: exceptional work drive, a cool head under pressure, high creative and strategic range, and a direct style that can come across as blunt.</p>
+        <dl class="idlist">
+          <dt>Role</dt><dd>Industrialisation Technician, CubeSpace Satellite Systems</dd>
+          <dt>Field</dt><dd>Satellite hardware: magnetorquers, supplier industrialisation, production</dd>
+          <dt>Age</dt><dd>24, working since age 13</dd>
+          <dt>Training</dt><dd>Diploma in Electronic Engineering (NQF 6), with distinction · UCT Advanced Project Management, with distinction</dd>
+          <dt>Languages</dt><dd>Afrikaans (home), English</dd>
+        </dl>
+      </div>
+      <div class="radarbox">
+        <svg class="chart" id="c-radar" viewBox="0 0 420 330" role="img" aria-label="Big Five fingerprint: openness 99, conscientiousness 99, extraversion 93, emotional stability 93, agreeableness 3, against a population average of 50"></svg>
+        <div class="chips" id="radarkey" hidden style="justify-content:center"></div>
+        <div class="toolbar"><button class="seg" id="avgtoggle" aria-pressed="true">Show average person</button></div>
+      </div>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+
+    <p class="quote">In his own words, his goal is "to be one of the best at what I do", and what he wants most from work is fulfilment and money to take care of the people he loves.</p>
+
+    <div class="grid g3">
+      <div class="box sunk lift"><span class="eyebrow">Best at</span>
+        <ul class="clean good small">
+          <li>Driving hard problems to a finished, working result</li>
+          <li>Finding the real constraint and redesigning the process around it</li>
+          <li>Staying calm and decisive when things go wrong</li>
+          <li>Generating original, practical solutions</li>
+          <li>Taking the lead and persuading others</li>
+        </ul></div>
+      <div class="box sunk lift"><span class="eyebrow">Watch for</span>
+        <ul class="clean warn small">
+          <li>Bluntness and impatience with slower people</li>
+          <li>Pushing his own approach over the group's</li>
+          <li>Loose briefs when handing work to others</li>
+          <li>Dislike of detail checking and rules he sees no reason for</li>
+          <li>Over-optimism and over-confidence on new bets</li>
+        </ul></div>
+      <div class="box sunk lift"><span class="eyebrow">Thrives in</span>
+        <ul class="clean small">
+          <li>New products, scale-ups and building from scratch</li>
+          <li>Technical and practical work he can see finished</li>
+          <li>Autonomy, clear goals and a fast pace</li>
+          <li>Teams that are competent and not complacent</li>
+          <li>An honest, focused manager</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section id="signature" class="panel">
+    <div class="head"><span class="eyebrow">02 · Triangulation</span><h2>What every test agrees on</h2>
+      <p>Each theme is checked against four independent sources. Green means the source supports it strongly, amber partly, red that it points the other way.</p></div>
+    <div class="tw mx"><table>
+      <thead><tr><th>Theme</th><th>Big Five</th><th>OPQ32 · 2024</th><th>Manager II · 2025</th><th>Work and CV</th><th>Agreement</th></tr></thead>
+      <tbody id="tri"></tbody>
+    </table></div>
+    <div class="grid g2">
+      <div class="box"><h3>Ability versus preference</h3>
+        <p class="small muted">Green is what he can do, amber is what he prefers to do. Hover a row for the sources.</p>
+        <svg class="chart" id="c-gap" viewBox="0 0 440 200" role="img" aria-label="Detail ability 9 versus preference 3; numeric ability 10 versus preference 4; integrity 8 versus rule following 1"></svg>
+        <ul class="clean small">
+          <li><b>Detail:</b> he can do it, but would rather design the system that handles it.</li>
+          <li><b>Numbers:</b> a tool for him, not a hobby.</li>
+          <li><b>Rules:</b> keeps his word and ethics, questions procedures that don't earn their place.</li>
+        </ul></div>
+      <div class="box"><h3>Honest responding</h3>
+        <p class="small muted">All three questionnaires check for faking or careless answers. All three came back clean.</p>
+        <div class="gauges" id="g-honest"></div>
+        <p class="small">Low impression management means he did not try to make himself look good. The report reads him as sincere and genuine, which matches the bluntness the other tests pick up. Optimism is the one trait that moved between tests: very high in 2025, average in 2024.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="personality" class="panel">
+    <div class="head"><span class="eyebrow">03 · Personality</span><h2>Three questionnaires, one person</h2>
+      <p>Switch between the instruments, then hover any row to see what the scale means.</p></div>
+    <div class="toolbar" role="tablist" id="ptabs">
+      <button class="seg" role="tab" aria-selected="true" data-t="b5" id="tab-b5">Big Five aspects</button>
+      <button class="seg" role="tab" aria-selected="false" data-t="opq" id="tab-opq">OPQ32 · 32 scales</button>
+      <button class="seg" role="tab" aria-selected="false" data-t="ra" id="tab-ra">Manager II · 18 traits</button>
+    </div>
+    <div id="p-b5" role="tabpanel" class="grid" style="gap:16px">
+      <div class="legend"><span><i style="background:var(--accent)"></i>Above average</span><span><i style="background:var(--lo)"></i>Below average</span><span>Bars start at the population average (50th percentile)</span></div>
+      <svg class="chart" id="c-b5" viewBox="0 0 760 420" role="img" aria-label="Big Five traits and aspects as distance from the 50th percentile"></svg>
+      <div class="grid g2">
+        <div class="box sunk"><h3>Reading it</h3><p class="small">Seven of his ten aspects sit beyond the 10th or 90th percentile; in a typical profile about two would. Very hard-working and orderly, very open to ideas and beauty, very assertive, very calm, and very low on politeness.</p></div>
+        <div class="box sunk"><h3>The key split</h3><p class="small">Extraversion is 93rd, but almost all of it is assertiveness (99th) rather than enthusiasm (53rd). He leads and speaks up; he doesn't need constant company. That matches the OPQ (outgoing 7, affiliative 4) and his own description.</p></div>
+      </div>
+    </div>
+    <div id="p-opq" role="tabpanel" hidden class="grid" style="gap:12px">
+      <div class="toolbar"><span class="tiny muted" style="margin-right:4px">Highlight</span>
+        <button class="seg" data-f="all" aria-pressed="true">All</button>
+        <button class="seg" data-f="ext" aria-pressed="false">Extremes (1 or 10)</button>
+        <button class="seg" data-f="hi" aria-pressed="false">High (8–10)</button>
+        <button class="seg" data-f="lo" aria-pressed="false">Low (1–3)</button></div>
+      <div class="grid g3" id="opqgrid"></div>
+      <p class="small muted">Shaded band: typical range (sten 4–7). Comparison group: SHL managerial and professional norm, South Africa (2017). Ten of 32 scales sit at 1 or 10; an average profile has one or two.</p>
+    </div>
+    <div id="p-ra" role="tabpanel" hidden class="grid" style="gap:12px">
+      <svg class="chart" id="c-ra" viewBox="0 0 760 700" role="img" aria-label="Resource Associates Manager II trait positions from low to high"></svg>
+      <p class="small muted">Positions read from the report's chart. Most traits fall inside the band for high-performing managers. Two fall below it: extrinsic motivation (money isn't his main driver) and impression management (he doesn't put on a front).</p>
+    </div>
+  </section>
+
+  <section id="thinking" class="panel">
+    <div class="head"><span class="eyebrow">04 · Cognition and learning</span><h2>How he thinks</h2>
+      <p>Two cognitive tests three years apart, plus a full academic record: a fast, numerical, spatial thinker who performs best on sustained real work.</p></div>
+    <div class="grid g2">
+      <div class="box"><h3>Aptitude against general adults</h3><p class="small muted">Resource Associates, 2025. Move across the curve to read any percentile.</p>
+        <div class="legend"><span><i style="background:var(--mid)"></i>Verbal 60–69th</span><span><i style="background:var(--accent)"></i>Abstract 80–89th</span><span><i style="background:var(--hi)"></i>Numeric top 5%</span></div>
+        <svg class="chart" id="c-bell" viewBox="0 0 420 210" role="img" aria-label="Population curve with verbal at 60 to 69th percentile, abstract at 80 to 89th, numeric in the top 5 percent"></svg>
+        <p class="small">Numeric was a perfect 13 of 13. Verbal is lowest, but the test is in English and his home language is Afrikaans.</p></div>
+      <div class="box"><h3>COPAS cognitive profile</h3><p class="small muted">2022 · sten out of 10, higher is better. Hover a ring for its meaning.</p>
+        <div class="gauges" id="g-copas"></div></div>
+    </div>
+    <div class="box sunk">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>Complexity of work: level 5 of 5</h3><span class="chip ac">Current 5 · Potential 5</span></div>
+      <svg class="chart" id="c-sst" viewBox="0 0 760 132" role="img" aria-label="Five-level work complexity ladder with level 5 highlighted"></svg>
+      <p class="small">COPAS rates the complexity of work a person can handle on Elliott Jaques' five-level Stratified Systems Theory scale. Wouter scored level 5, the strategic end, for both current and potential capacity, at age 20. Accessible latent potential is moderate (5/10), so his growth now comes from experience and exposure more than untapped raw ability.</p>
+    </div>
+    <div class="grid g2">
+      <div class="box"><h3>Every diploma subject</h3><p class="small muted">Hover a dot for the subject. Diamonds show each year's credit-weighted average.</p>
+        <svg class="chart" id="c-subj" viewBox="0 0 420 210" role="img" aria-label="Subject marks by year: year 1 average 78.2, year 2 average 72.6, year 3 average 83.9"></svg></div>
+      <div class="box"><h3>Coursework beats the exam room</h3><p class="small muted">Average semester mark against exam mark.</p>
+        <svg class="chart" id="c-db" viewBox="0 0 420 210" role="img" aria-label="Year 2 semester 81.5 versus exam 64.2; year 3 semester 85.5 versus exam 81.2"></svg>
+        <p class="small">A 17-point gap in year 2 closed to 4 points in year 3. He does best on sustained, practical work.</p></div>
+    </div>
+  </section>
+
+  <section id="experience" class="panel">
+    <div class="head"><span class="eyebrow">05 · Experience</span><h2>From toboggan marshal to satellite hardware</h2>
+      <p>Eleven years of work, most of it alongside school and study. Drag the year slider to see what was running at once.</p></div>
+    <div class="grid g4">
+      <div class="box lift"><span class="num" style="font-family:var(--f-display);font-weight:800;font-size:1.8rem;line-height:1">13</span><b class="small">Age at first job</b><span class="tiny muted">2015</span></div>
+      <div class="box lift"><span class="num" style="font-family:var(--f-display);font-weight:800;font-size:1.8rem;line-height:1">5</span><b class="small">Commitments at once in 2024</b><span class="tiny muted">Diploma, internship, startup, admin, UCT</span></div>
+      <div class="box lift"><span class="num" style="font-family:var(--f-display);font-weight:800;font-size:1.8rem;line-height:1">2</span><b class="small">Ventures founded</b><span class="tiny muted">Axiomx RxD · NIVI Bakes</span></div>
+      <div class="box lift"><span class="num" style="font-family:var(--f-display);font-weight:800;font-size:1.8rem;line-height:1">1</span><b class="small">Full-time offer turned down for his startup</b><span class="tiny muted">Donix, 2025</span></div>
+    </div>
+    <div class="slider"><label for="yr" class="small"><b>Year</b></label><input type="range" id="yr" min="2015" max="2026" step="1" value="2024"><span class="small num" id="yrout"></span></div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Work</span><span><i style="background:var(--hi)"></i>Study</span><span><i style="background:var(--mid)"></i>Own ventures</span></div>
+    <div class="scroll"><svg class="chart" id="c-gantt" viewBox="0 0 860 400" role="img" aria-label="Gantt chart of roles, study and ventures from 2015 to 2026"></svg></div>
+    <div class="box"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>At CubeSpace Satellite Systems</h3><span class="tiny muted">Industrialisation Technician · 2025–now · filter by area, open any item for detail</span></div>
+      <div class="cskpi" id="cskpi"></div>
+      <div class="toolbar" id="csf"></div>
+      <div class="cslog" id="cslog"></div>
+    </div>
+    <div class="grid g2" style="align-items:start">
+      <div class="box"><h3>Technical toolkit</h3>
+        <p class="tiny muted">Hover a skill for where it comes from.</p>
+        <div class="chips" id="tools"></div></div>
+      <div class="box sunk"><h3>From a reference</h3>
+        <p class="small muted">A director at a firm he has worked with for four years describes him as efficient, adaptable and decisive, with exceptional quality and tenacity.</p></div>
+    </div>
+  </section>
+
+  <section id="strengths" class="panel">
+    <div class="head"><span class="eyebrow">06 · Strengths and gaps</span><h2>What to rely on, what to manage</h2>
+      <p>Squares show how many of the four sources support each item. Open any item for what it looks like in practice.</p></div>
+    <div class="grid g2">
+      <div class="box"><h3>Strengths</h3><div id="str"></div></div>
+      <div class="box"><h3>Development areas</h3><div id="dev"></div></div>
+    </div>
+    <div class="box sunk"><h3>The insight that ties it together</h3>
+      <p class="small">Wouter has the ability to do almost everything well, including detail and numbers, but his preferences pull him toward invention, leadership and speed. He is happiest designing the system, setting direction and seeing the result, and least happy policing the detail inside it. Pair him with people or processes that own detail and compliance, and have him write the brief before he hands work over. His low task-structuring score and his habit of coaching work back up to standard come from the same root: the brief lived in his head.</p></div>
+  </section>
+
+  <section id="thrive" class="panel">
+    <div class="head"><span class="eyebrow">07 · Fit</span><h2>The role and environment he thrives in</h2>
+      <p>Fit scores combine all five sources against what each role demands day to day. Open a role for the reasoning.</p></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Role fit</h3>
+        <div class="toolbar" id="fitf"><button class="seg" data-f="all" aria-pressed="true">All</button><button class="seg" data-f="strong" aria-pressed="false">Strong</button><button class="seg" data-f="poor" aria-pressed="false">Poor</button></div></div>
+        <div id="fit"></div></div>
+      <div class="grid" style="gap:14px">
+        <div class="box lift"><h3>Energises him</h3>
+          <ul class="clean good small">
+            <li>Complex, changing technical problems with a visible finished product</li>
+            <li>Owning an outcome end to end, with freedom to choose the method</li>
+            <li>Building something new: a product, a line, a supplier base, a company</li>
+            <li>Competitive, merit-based teams that move fast</li>
+            <li>Long hours and travel when the work matters (his words: "exciting", "fun")</li>
+          </ul></div>
+        <div class="box lift"><h3>Drains him</h3>
+          <ul class="clean bad small">
+            <li>Complacent or lazy colleagues (his top demotivator)</li>
+            <li>Not being allowed to point out inefficiencies</li>
+            <li>Rules and bureaucracy without a clear reason</li>
+            <li>Routine, repetitive or purely checking work</li>
+            <li>Slow consensus cultures and constant interruptions</li>
+          </ul></div>
+      </div>
+    </div>
+    <div class="box"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>His ideal week</h3><span class="tiny muted">Built from the profile. Hover a block for the reason behind it.</span></div>
+      <div class="wkkey" id="wkkey"></div>
+      <div class="scroll"><svg class="chart" id="c-week" role="img" aria-label="Ideal working week, Monday to Friday, 6:00 to 18:00, colour-coded by type of work"></svg></div>
+      <svg class="chart" id="c-wksum" role="img" aria-label="Share of the week by type of work"></svg>
+      <p class="tiny muted">A pattern to aim for, not a timetable. The point is the shape: hardest work first, collaboration grouped, routine contained in one slot, sport protected.</p>
+    </div>
+    <div class="box sunk"><h3>How to work with Wouter</h3>
+      <div class="grid g3 small" style="gap:12px 24px">
+        <p><b>Give him the goal, not the method.</b> He scores at the maximum for independent thinking and innovation, and the minimum for conventional methods.</p>
+        <p><b>Take his directness at face value.</b> It is about the work, not the person, and he can take the same back (tough-minded 10/10).</p>
+        <p><b>Bring evidence, not authority.</b> When a suggestion is turned down, he says he works out why and improves his thinking.</p>
+        <p><b>Keep the work stretching.</b> Every test flags that he disengages when work gets routine. Rotate him onto the hardest problem.</p>
+        <p><b>Be honest and focused.</b> That is the manager he says he works best for. Unfair treatment of others is a line for him.</p>
+        <p><b>Pair him on detail and compliance.</b> Give sign-off work a second owner, especially in aerospace quality.</p>
+      </div>
+      <div class="grid g3 small" style="gap:14px 24px;border-top:1px solid var(--line);padding-top:16px;margin-top:6px">
+        <div class="mini"><span class="eyebrow">How he learns</span><ol class="rank"><li>Doing and building</li><li>Videos and podcasts</li><li>Mentors and people</li><li>Books</li></ol><p class="tiny muted">Hand him the real problem, not the manual.</p></div>
+        <div class="mini"><span class="eyebrow">How he decides</span><p>Gathers enough to make sense of it, models the numbers where he can, then commits and adjusts as he goes. Asks experts before and during. Getting it built matters more to him than getting it perfect.</p></div>
+        <div class="mini"><span class="eyebrow">Under pressure</span><p>Gets calmer and moves into action. What slows him most is waiting on other people, which is also where his impatience shows. Recharges through sport and building things.</p></div>
+      </div></div>
+  </section>
+
+  <section id="compare" class="panel">
+    <div class="head"><span class="eyebrow">08 · Comparisons</span><h2>Where he stands against others</h2>
+      <p>If Wouter stood in a room with 99 other adults, this is where he would rank; his position is the red dot. Pick a trait and drag the slider to place yourself (green) beside him.</p></div>
+    <div class="box"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>Archetype match</h3><span class="tiny muted">Pick an archetype to compare its typical profile with Wouter's</span></div>
+      <div class="archgrid"><div class="archlist" id="archlist"></div>
+        <div class="grid" style="gap:8px"><div class="legend"><span><i style="background:var(--accent);border-radius:50%"></i>Wouter</span><span><i style="background:var(--surface);border:2px solid var(--mid)"></i><span id="archname">Founder</span> typical</span></div>
+          <svg class="chart" id="c-arch" role="img" aria-label="Wouter's scores on eight work dimensions compared with the selected archetype's typical profile"></svg>
+          <p class="small" id="archnote"></p></div></div>
+      <p class="tiny muted">Fit = 100 minus the average gap across eight dimensions taken from his tests. Archetype profiles are typical patterns, not test norms. Archetype is about temperament: his operations role fit stays high because building and improving a line uses founder traits.</p>
+    </div>
+    <div class="slider"><label for="you" class="small"><b>Your percentile</b></label><input type="range" id="you" min="1" max="100" value="50"><span class="small num" id="youout"></span></div>
+    <div class="toolbar" id="youtrait"></div>
+    <div id="room" class="grid" style="gap:4px"></div>
+    <div class="grid g2" style="align-items:start">
+      <div class="box"><h3>Profiles like him, and not like him</h3>
+        <div class="tw"><table>
+          <thead><tr><th>Group</th><th class="c">C</th><th class="c">O</th><th class="c">E</th><th class="c">A</th><th class="c">N</th><th>Match</th></tr></thead>
+          <tbody>
+            <tr><td><b>Wouter</b></td><td class="c num">99</td><td class="c num">99</td><td class="c num">93</td><td class="c num">3</td><td class="c num">7</td><td></td></tr>
+            <tr><td>Entrepreneurs, compared with managers¹</td><td class="c">▲</td><td class="c">▲</td><td class="c">–</td><td class="c">▼</td><td class="c">▼</td><td><span class="chip hi">Strong</span></td></tr>
+            <tr><td>Effective leaders²</td><td class="c">▲</td><td class="c">▲</td><td class="c">▲</td><td class="c">–</td><td class="c">▼</td><td><span class="chip hi">Strong</span></td></tr>
+            <tr><td>Typical adult</td><td class="c num">50</td><td class="c num">50</td><td class="c num">50</td><td class="c num">50</td><td class="c num">50</td><td><span class="chip">Baseline</span></td></tr>
+            <tr><td>Caring professions</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">▲</td><td class="c">–</td><td><span class="chip lo">Opposite on A</span></td></tr>
+            <tr><td>Stable compliance and admin roles</td><td class="c">▲</td><td class="c">▼</td><td class="c">–</td><td class="c">▲</td><td class="c">–</td><td><span class="chip lo">Opposite on O, A</span></td></tr>
+          </tbody></table></div>
+        <p class="tiny muted">C conscientiousness, O openness, E extraversion, A agreeableness, N neuroticism. Arrows show the direction research finds for each group, not exact scores. ¹ Zhao and Seibert (2006) meta-analysis. ² Judge et al. (2002) meta-analysis of personality and leadership.</p>
+      </div>
+      <div class="grid" style="gap:14px">
+        <div class="box"><h3>How unusual is the profile?</h3>
+          <svg class="chart" id="c-rare" viewBox="0 0 420 150" role="img" aria-label="Extreme scores: 10 of 32 OPQ scales at 1 or 10 against about 1.5 expected, and 7 of 10 Big Five aspects beyond the 10th or 90th percentile against 2 expected"></svg>
+          <p class="small muted">Expected values assume a normal spread of scores.</p></div>
+        <div class="box sunk"><h3>Unusual facts</h3>
+          <ul class="clean small">
+            <li><b>Both ends at once:</b> 99th percentile for conscientiousness and openness together. Order and novelty usually pull against each other.</li>
+            <li><b>Assertive, not loud:</b> 99th for assertiveness, 53rd for enthusiasm.</li>
+            <li><b>Politeness at the 0th percentile</b>, yet the manager test rates his respect for subordinates above average. Blunt, not dismissive.</li>
+            <li><b>Engineering context:</b> low agreeableness is common among people drawn to machines and systems, so his bluntness is closer to the norm in his field than elsewhere.</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="growth" class="panel">
+    <div class="head"><span class="eyebrow">09 · Growth</span><h2>Things to consider, and people to study</h2>
+      <p>For Wouter to act on, and for a manager or mentor to support.</p></div>
+    <div class="grid g3">
+      <div class="box lift"><span class="chip ac" style="align-self:start">Priority 1</span><h3>Tact without losing candour</h3><p class="small">Keep the directness, add the care. Say why the point matters to the other person before making it. Ask one question before every critique.</p></div>
+      <div class="box lift"><span class="chip ac" style="align-self:start">Priority 2</span><h3>Structure the hand-off</h3><p class="small">A five-line brief for every delegated task: goal, standard, deadline, check-in, what good looks like. It fixes the low task-structuring score and the rework.</p></div>
+      <div class="box lift"><span class="chip ac" style="align-self:start">Priority 3</span><h3>Stress-test the bet</h3><p class="small">Before committing to a plan, ask one sceptic to find the flaw. It checks the over-optimism and over-confidence flagged in 2025.</p></div>
+    </div>
+    <div class="box sunk"><h3>Things to note</h3>
+      <div class="grid g2 small" style="gap:12px 24px">
+        <p><b>Aerospace runs on rules.</b> His dislike of rules helps him improve processes and is a risk in flight-hardware compliance. Change rules through the proper process; don't route around them.</p>
+        <p><b>Boredom is a performance risk.</b> His drive drops when work stops stretching him. Plan the next challenge before the current one turns routine.</p>
+        <p><b>Persuasion is a hidden strength.</b> He scores 10/10 for enjoying selling and negotiation, but has had little formal sales exposure. Develop it deliberately.</p>
+        <p><b>Credentials matter in this industry.</b> Short, recognised certifications (IPC/WHMA-A-620, ECSS workmanship, AS9100 auditor) would buy trust quickly.</p>
+      </div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>People to research</h3>
+      <div class="toolbar" id="pplf"><button class="seg" data-f="all" aria-pressed="true">All</button><button class="seg" data-f="people" aria-pressed="false">People skills</button><button class="seg" data-f="ops" aria-pressed="false">Operations</button><button class="seg" data-f="career" aria-pressed="false">Career</button></div></div>
+    <div class="tw"><table>
+      <thead><tr><th>Person</th><th>Why for Wouter</th><th>Start with</th></tr></thead>
+      <tbody id="ppl"></tbody>
+    </table></div>
+  </section>
+
+  <section id="sources" class="panel">
+    <div class="head"><span class="eyebrow">10 · Method</span><h2>Sources and limits</h2></div>
+    <div class="tw"><table>
+      <thead><tr><th>Source</th><th>Date</th><th>Measures</th><th>Norm group</th></tr></thead>
+      <tbody>
+        <tr><td><b>COPAS</b> cognitive and potential assessment (INTEG)</td><td class="num">2022-07</td><td>Six cognitive constructs, mental ability, work-complexity level</td><td>Sten scale</td></tr>
+        <tr><td><b>OPQ32r</b> occupational personality (SHL)</td><td class="num">2024-01</td><td>32 workplace personality scales</td><td>Managerial and professional, South Africa</td></tr>
+        <tr><td><b>Manager II</b> assessment (Resource Associates), via CubeSpace</td><td class="num">2025-08</td><td>18 management traits, aptitude, written responses</td><td>General population and high-performing managers</td></tr>
+        <tr><td><b>Understand Myself</b> (Big Five Aspects Scale)</td><td>Undated</td><td>5 traits, 10 aspects</td><td>General population, men and women</td></tr>
+        <tr><td><b>CV, transcripts, reference letter</b></td><td class="num">2025</td><td>Experience, education, marks</td><td>–</td></tr>
+        <tr><td><b>Work record</b></td><td class="num">2025–26</td><td>CubeSpace projects and ventures, from working sessions with Claude</td><td>–</td></tr>
+      </tbody></table></div>
+    <p class="small muted">All personality results are self-report and capture how Wouter saw himself when he took each test; the tests span four years, and people change. Role-fit scores and comparisons are interpretation. Personal identifiers, contact details and family matters are left out on purpose.</p>
+  </section>
+  <footer>WW-PRF-001 Rev F · Compiled by Claude from Wouter Willemse's assessments, CV and work record · December 2026</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+const txt=(p,x,y,s,cls,anchor)=>{const t=el("text",{x,y,class:cls||"","text-anchor":anchor||"start","dominant-baseline":"middle"},p);t.textContent=s;return t;};
+const $=id=>document.getElementById(id);
+const tipAttr=(e,title,body)=>{e.setAttribute("data-tip",body);e.setAttribute("data-tt",title);e.setAttribute("tabindex","0");return e;};
+const delay=(e,ms)=>{e.style.animationDelay=ms+"ms";return e;};
+
+/* tooltip */
+const tip=$("tip");let tipFor=null;
+function showTip(t,x,y){tip.innerHTML=(t.getAttribute("data-tt")?`<b>${t.getAttribute("data-tt")}</b>`:"")+t.getAttribute("data-tip");tip.classList.add("on");tipFor=t;place(x,y);}
+function place(x,y){const r=tip.getBoundingClientRect();let px=x+14,py=y+14;if(px+r.width>innerWidth-8)px=x-r.width-14;if(py+r.height>innerHeight-8)py=y-r.height-14;tip.style.left=Math.max(8,px)+"px";tip.style.top=Math.max(8,py)+"px";}
+function hideTip(){tip.classList.remove("on");tipFor=null;}
+document.addEventListener("pointerover",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t)showTip(t,e.clientX,e.clientY);else if(tipFor&&e.pointerType!=="touch")hideTip();});
+document.addEventListener("pointermove",e=>{if(tipFor)place(e.clientX,e.clientY);});
+document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t)showTip(t,e.clientX,e.clientY);else hideTip();});
+document.addEventListener("focusin",e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t){const r=t.getBoundingClientRect();showTip(t,r.right,r.top);}});
+document.addEventListener("focusout",hideTip);
+addEventListener("scroll",()=>{if(tipFor)hideTip();const h=document.documentElement;$("progress").style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+"%";},{passive:true});
+
+/* radar */
+const charts=[];
+function chart(id,minW,draw){const s=$(id);let last=0;const run=()=>{const cw=Math.round(s.parentElement.getBoundingClientRect().width);if(!cw||cw===last)return;last=cw;while(s.firstChild)s.removeChild(s.firstChild);draw(s,Math.max(minW,cw),cw);};charts.push(run);run();}
+let rsz;addEventListener("resize",()=>{clearTimeout(rsz);rsz=setTimeout(()=>charts.forEach(f=>f()),150);});
+let avgOn=true,avgPoly=null;
+const radarAx=[["Openness",99,"Curiosity, imagination and appetite for new ideas. Intellect and aesthetics both 97th."],["Conscientiousness",99,"Work drive, order and follow-through. Industriousness 98th, orderliness 96th."],["Emotional stability",93,"The inverse of neuroticism (7th percentile): calm, rarely anxious, recovers fast."],["Agreeableness",3,"Warmth and accommodation. Very low: direct, competitive, sceptical, hard to push around."],["Extraversion",93,"Social energy and assertiveness. Assertiveness 99th, enthusiasm 53rd."]];
+chart("c-radar",260,(s,W)=>{const narrow=W<420;const H=narrow?W*0.92:330;s.setAttribute("viewBox",`0 0 ${W} ${H}`);const cx=W/2,cy=narrow?H*0.52:168,R=narrow?Math.min(W*0.36,130):118;
+ const ax=radarAx,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/5;return[cx+R*v/100*Math.cos(a),cy+R*v/100*Math.sin(a)];};
+ [25,50,75,100].forEach(v=>{el("polygon",{points:ax.map((_,i)=>pt(i,v).join(",")).join(" "),fill:v===100?"var(--sunk)":"none",stroke:"var(--line)","stroke-width":1},s);});
+ ax.forEach((_,i)=>{const p=pt(i,100);el("line",{x1:cx,y1:cy,x2:p[0],y2:p[1],stroke:"var(--line)"},s);});
+ avgPoly=el("polygon",{points:ax.map((_,i)=>pt(i,50).join(",")).join(" "),fill:"none",stroke:"var(--faint)","stroke-width":1.5,"stroke-dasharray":"4 3",style:"transition:opacity .25s;opacity:"+(avgOn?1:0)},s);
+ el("polygon",{class:"radarshape",style:`transform-origin:${cx}px ${cy}px`,points:ax.map((a,i)=>pt(i,Math.max(a[1],4)).join(",")).join(" "),fill:"var(--accent)","fill-opacity":.18,stroke:"var(--accent)","stroke-width":2.5,"stroke-linejoin":"round"},s);
+ ax.forEach((a,i)=>{const p=pt(i,Math.max(a[1],4));tipAttr(delay(el("circle",{class:"pop mk",cx:p[0],cy:p[1],r:6.5,fill:"var(--accent)",stroke:"var(--surface)","stroke-width":2},s),400+i*80),a[0]+" · "+a[1]+"th percentile",a[2]);
+  const q=pt(i,narrow?116:128);const anc=Math.abs(q[0]-cx)<8?"middle":(q[0]>cx?"start":"end");
+  if(narrow){txt(s,q[0],q[1],a[1]+"th","val",anc);}else{txt(s,q[0],q[1]-7,a[0],"lab",anc);txt(s,q[0],q[1]+9,a[1]+"th","val",anc);}});
+ const key=$("radarkey");key.hidden=!narrow;if(narrow&&!key.childElementCount)ax.forEach(a=>{const c=document.createElement("span");c.className="chip";c.textContent=a[0]+" "+a[1]+"th";key.appendChild(c);});});
+$("avgtoggle").addEventListener("click",e=>{avgOn=!avgOn;e.currentTarget.setAttribute("aria-pressed",avgOn);if(avgPoly)avgPoly.style.opacity=avgOn?1:0;});
+/* tiles */
+const tiles=[
+ ["99","th","Conscientiousness","Big Five · percentile","More hard-working and reliable than 99 in 100 people.","hi","Strength","Both halves are extreme: industriousness 98th (drive, never idle) and orderliness 96th (structure, schedules). The flip side is impatience with people who don't pull their weight, which he names as his top frustration."],
+ ["99","th","Openness","Big Five · percentile","More curious and inventive than 99 in 100 people.","hi","Strength","Intellect 97th and aesthetics 97th. He needs complex, changing work and an outlet for design. OPQ agrees: innovative 10, conventional 1, conceptual 8."],
+ ["93","%","Calmer than the population","Big Five · neuroticism 7th","Stays steady under pressure and rarely worries.","hi","Strength","Withdrawal 4th, volatility 17th, OPQ worrying 1. He handles risk and uncertainty easily, which suits crisis work and founding. The risk is under-preparing for things that could go wrong."],
+ ["13","/13","Numeric reasoning","Resource Associates 2025","A perfect score; top 5% of adults.","hi","Strength","Every numeric question correct. Abstract reasoning was 80th–89th percentile and verbal 60th–69th, the last in his second language."],
+ ["5","/5","Work complexity level","COPAS · SST current and potential","Can handle strategic, executive-level complexity.","hi","Strength","Measured at 20 on Elliott Jaques' five-level scale, from direct output (1) to strategic direction (5). Both current and potential capacity scored 5."],
+ ["7","/32","Workplace traits at the top score","SHL OPQ32 · 10 out of 10","Seven traits at the maximum. Huge drive; overused, it reads as stubborn.","mid","Double-edged","Persuasive, independent minded, innovative, tough minded, competitive, achieving and decisive. Each is a strength in moderation; at the extreme, independence can become not listening, and decisiveness can become rushing."],
+ ["78.2","","Diploma average","Credit-weighted · transcript","Distinction level; 18 of 26 subjects with distinction.","hi","Strength","Year 1: 78.2, year 2: 72.6, year 3: 83.9. Best subjects: PCB design 96, digital electronics 3 and software engineering 2A at 94."],
+ ["3","rd","Agreeableness","Big Five · percentile","More direct and less accommodating than 97 in 100 people.","mid","Double-edged","Politeness 0th, compassion 31st. People know where they stand with him and problems get solved fast, but he can come across as harsh. Pairing candour with visible care is his biggest growth lever."]];
+(function(){const h=$("tiles");tiles.forEach((t,i)=>{const d=document.createElement("button");d.className="tile lift fade";d.style.animationDelay=(i*50)+"ms";d.setAttribute("aria-expanded","false");
+ d.innerHTML=`<span class="big num">${t[0]}<small>${t[1]}</small></span><span class="lbl">${t[2]}</span><span class="src">${t[3]}</span><span class="why">${t[4]}</span><span class="foot"><span class="chip ${t[5]}">${t[6]}</span><span class="plus" aria-hidden="true">+</span></span><span class="more"><div>${t[7]}</div></span>`;
+ d.addEventListener("click",()=>d.setAttribute("aria-expanded",d.getAttribute("aria-expanded")!=="true"));h.appendChild(d);});})();
+
+/* triangulation */
+const tri=[
+ ["Work drive",["Industriousness 98th","h"],["Achieving 10, Vigorous 6","h"],["Work drive: high","h"],["Working since 13","h"]],
+ ["Calm under pressure",["Neuroticism 7th","h"],["Worrying 1, Tough minded 10","h"],["Emotional stability: above avg","h"],["\"Calm under pressure\" on CV","h"]],
+ ["Leadership and influence",["Assertiveness 99th","h"],["Persuasive 10, Controlling 8","h"],["Assertive and visionary leadership: high","h"],["Leads supplier work and audits","h"]],
+ ["Ideas and change",["Openness 99th","h"],["Innovative 10, Conventional 1","h"],["Openness: above avg","h"],["Founded ventures; redesigns processes","h"]],
+ ["Decisiveness",["Industriousness 98th","m"],["Decisive 10","h"],["Self-confidence: high","h"],["Reference: strong decisions","h"]],
+ ["Direct, low agreeableness",["Agreeableness 3rd","h"],["Caring 2, Outspoken 8","h"],["Agreeableness: average; flagged as frank","m"],["Others ask him for patience","h"]],
+ ["Enjoys detail work",["Orderliness 96th","h"],["Detail conscious 3","l"],["Orderliness: above avg","h"],["Prefers designing systems to checking","l"]]];
+const tb=$("tri");tri.forEach(r=>{const tr=document.createElement("tr");let n=0;const cells=r.slice(1).map(c=>{if(c[1]==="h")n+=1;else if(c[1]==="m")n+=.5;return `<td><div class="cell"><i class="${c[1]==="h"?"":c[1]}"></i><span>${c[0]}</span></div></td>`;}).join("");
+ const pip=[1,2,3,4].map(k=>`<b class="${k<=Math.round(n)?"on":""}"></b>`).join("");const cls=n>=3.5?"":"mid";
+ tr.innerHTML=`<td><b>${r[0]}</b></td>${cells}<td><span class="pips ${cls}">${pip}</span><div class="tiny muted" style="margin-top:4px">${n>=3.5?"Confirmed":n>=2.5?"Mostly":"Mixed"}</div></td>`;tb.appendChild(tr);});
+
+/* ability vs preference */
+chart("c-gap",240,(s,W)=>{s.setAttribute("viewBox",`0 0 ${W} 200`);const d=[["Detail","Ability",9,"Preference",3,"Ability: COPAS alertness to detail 9/10. Preference: OPQ detail conscious 3/10."],["Numbers","Ability",10,"Preference",4,"Ability: numeric reasoning 13/13 (shown as 10). Preference: OPQ data rational 4/10."],["Rules","Integrity",8,"Rule following",1,"Integrity: COPAS cognitive integrity 8/10, RA integrity above average. Rule following: OPQ 1/10."]];const x0=84,w=W-x0-46,X=v=>x0+w*(v-1)/9;
+ [1,5,10].forEach(v=>{el("line",{x1:X(v),x2:X(v),y1:10,y2:170,stroke:"var(--line)"},s);txt(s,X(v),184,v,"","middle");});
+ d.forEach((r,i)=>{const y=34+i*52;const g=el("g",{class:"row"},s);el("rect",{class:"hl",x:0,y:y-24,width:W,height:48,rx:8,fill:"transparent"},g);txt(g,0,y,r[0],"labb");
+  delay(el("line",{class:"gx",x1:X(r[4]),x2:X(r[2]),y1:y,y2:y,stroke:"var(--faint)","stroke-width":3,"stroke-linecap":"round",style:"transform-origin:left center"},g),i*120);
+  el("circle",{class:"mk",cx:X(r[4]),cy:y,r:8,fill:"var(--mid)"},g);el("circle",{class:"mk",cx:X(r[2]),cy:y,r:8,fill:"var(--hi)"},g);
+  txt(g,X(r[2]),y+18,r[1]+" "+r[2],"","middle");txt(g,Math.max(X(r[4]),x0+40),y-17,r[3]+" "+r[4],"","middle");tipAttr(g,r[0]+": a gap of "+(r[2]-r[4])+" points",r[5]);});});
+/* gauges */
+function gauge(host,v,max,label,col,desc,disp){const d=document.createElement("div");d.className="gauge";const r=34,c=2*Math.PI*r;const f=v/max;
+ d.innerHTML=`<svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="${r}" fill="none" stroke="var(--sunk)" stroke-width="8"/><circle class="ringa" cx="43" cy="43" r="${r}" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c*f} ${c}" style="--c:${c*f}" transform="rotate(-90 43 43)"/><text x="43" y="46" text-anchor="middle" dominant-baseline="middle" style="fill:var(--ink);font-family:var(--f-display);font-weight:800;font-size:20px">${disp||v}</text></svg><span>${label}</span>`;
+ tipAttr(d,label+(disp?"":" · "+v+"/"+max),desc);host.appendChild(d);}
+const gc=$("g-copas");[["Detail and perception",9,"Spots small deviations and avoids careless mistakes. His highest construct."],["Mental alertness",8,"Speed and sharpness in seeing relationships and producing solutions."],["Analytical reasoning",8,"Breaking a complex problem into parts and reasoning through cause and effect."],["Numerical",8,"Speed and accuracy with number patterns and arithmetic."],["Spatial and concepts",8,"Visualising shapes and how they change. Matches his 88% in Engineering Graphics and Design."],["Creative thinking",7,"Generating fresh approaches that break from the obvious."]].forEach(g=>gauge(gc,g[1],10,g[0],g[1]>=9?"var(--hi)":"var(--accent)",g[2]));
+const gh=$("g-honest");gauge(gh,8,10,"OPQ consistency","var(--hi)","How consistently he answered across the questionnaire. 8 of 10 is high.");gauge(gh,8,10,"COPAS cognitive integrity","var(--hi)","How carefully he applies his ability to get answers right. 8 of 10.");gauge(gh,9,10,"RA impression management","var(--hi)","Low impression management: he did not try to present himself in a better light. The ring shows how genuine, not the raw score.","Low");
+
+/* big five diverging */
+const b5=[["Openness",99,"Interest in ideas, art and new experiences.",[["Intellect",97,"Engagement with abstract ideas and complex problems."],["Aesthetics",97,"Sensitivity to beauty, design and creativity."]]],
+["Conscientiousness",99,"Drive, order and dutiful follow-through.",[["Industriousness",98,"Hard work, persistence, hating wasted time."],["Orderliness",96,"Structure, routine and things in their place."]]],
+["Extraversion",93,"Positive social energy and assertiveness.",[["Assertiveness",99,"Taking charge, voicing opinions strongly, leading."],["Enthusiasm",53,"Warmth and bubbly positive emotion. Average."]]],
+["Agreeableness",3,"Cooperation, warmth and accommodating others.",[["Compassion",31,"Concern for others' feelings and problems."],["Politeness",0,"Deference to authority and avoiding conflict. He challenges instead."]]],
+["Neuroticism",7,"Sensitivity to negative emotion. Low is calm.",[["Volatility",17,"How quickly irritation or anger shows."],["Withdrawal",4,"Anxiety and avoidance in uncertain situations."]]]];
+chart("c-b5",300,(s,W)=>{s.setAttribute("viewBox",`0 0 ${W} 420`);const narrow=W<520;const x0=narrow?140:172,w=W-x0-46,X=v=>x0+w*v/100;let y=26,k=0;
+ txt(s,X(25),8,narrow?"BELOW":"BELOW AVERAGE","cap","middle");txt(s,X(75),8,narrow?"ABOVE":"ABOVE AVERAGE","cap","middle");
+ [0,25,50,75,100].forEach(v=>{el("line",{x1:X(v),x2:X(v),y1:18,y2:396,stroke:"var(--line)"},s);txt(s,X(v),410,v,"","middle");});
+ const bar=(name,v,h,yy,strong,desc,lx)=>{const g=el("g",{class:"row"},s);const a=Math.min(v,50),b=Math.max(v,50);const col=v>=50?"var(--accent)":"var(--lo)";
+  el("rect",{class:"hl",x:0,y:yy-3,width:W,height:h+6,rx:5,fill:"transparent"},g);txt(g,lx,yy+h/2,name,strong?"labb":"lab");
+  delay(el("rect",{class:"gx",x:X(a),y:yy,width:Math.max(2,X(b)-X(a)),height:h,rx:3,fill:col,"fill-opacity":strong?1:.45,style:`transform-origin:${v>=50?"left":"right"} center`},g),k*60);
+  delay(el("circle",{class:"pop mk",cx:X(v),cy:yy+h/2,r:strong?6:4,fill:col},g),300+k*60);
+  txt(g,v>=50?X(v)+10:X(v)-10,yy+h/2,v+"th",strong?"val":"",v>=50?"start":"end");tipAttr(g,name+" · "+v+"th percentile",desc+` Higher than ${v} in 100 people.`);k++;};
+ b5.forEach(t=>{bar(t[0],t[1],14,y,true,t[2],0);y+=24;t[3].forEach(a=>{bar(a[0],a[1],10,y,false,a[2],12);y+=18;});y+=16;});
+ el("line",{x1:X(50),x2:X(50),y1:18,y2:396,stroke:"var(--ink)","stroke-width":1.2,"pointer-events":"none"},s);});
+/* OPQ */
+const opq=[["Relationships with people",[["Persuasive",10,"Enjoys selling and negotiating; likes changing people's views."],["Controlling",8,"Likes to take charge and direct others."],["Outspoken",8,"States opinions freely and makes disagreement clear."],["Independent minded",10,"Follows his own approach, even against the majority."],["Outgoing",7,"Lively and talkative in groups."],["Affiliative",4,"Comfortable spending time alone; doesn't need constant company."],["Socially confident",6,"Reasonably at ease meeting people and in formal settings."],["Modest",5,"Balanced between talking up and playing down achievements."],["Democratic",7,"Tends to consult and involve others in decisions."],["Caring",2,"Keeps some distance from others' personal problems."]]],
+["Thinking style",[["Data rational",4,"Uses numbers when needed but doesn't seek out statistics."],["Evaluative",7,"Critically checks information for flaws."],["Behavioural",6,"Moderate interest in why people behave as they do."],["Conventional",1,"Strongly prefers new methods over established ones."],["Conceptual",8,"Enjoys theory and abstract ideas."],["Innovative",10,"Generates original ideas and solutions."],["Variety seeking",6,"Likes some change to routine."],["Adaptable",5,"Partly adjusts his style to different people."],["Forward thinking",8,"Takes a long-term, strategic view."],["Detail conscious",3,"Not drawn to detailed, methodical work."],["Conscientious",5,"Finishes tasks, with some flexibility on deadlines."],["Rule following",1,"Not bound by rules; dislikes bureaucracy."]]],
+["Feelings and emotions",[["Relaxed",5,"Average ease in unwinding."],["Worrying",1,"Calm before important events; free from worry."],["Tough minded",10,"Not easily hurt by criticism."],["Optimistic",4,"Balanced, slightly cautious about the future."],["Trusting",6,"Generally sees others as reliable."],["Emotionally controlled",3,"Shows feelings openly."],["Vigorous",6,"Likes to keep busy."],["Competitive",10,"Strong need to win; dislikes losing."],["Achieving",10,"Highly ambitious; sets demanding goals."],["Decisive",10,"Decides fast and reaches conclusions quickly."]]]];
+(function(){const host=$("opqgrid");opq.forEach((g,gi)=>{const box=document.createElement("div");box.className="box";box.innerHTML=`<h3>${g[0]}</h3>`;
+ const s=el("svg",{class:"chart opq",id:"opq"+gi,role:"img","aria-label":g[0]+" sten scores"});box.appendChild(s);host.appendChild(box);
+ chart("opq"+gi,250,(s,W)=>{const H=g[1].length*26+30;s.setAttribute("viewBox",`0 0 ${W} ${H}`);const x0=Math.min(150,W*0.5),w=W-x0-12,step=w/9,X=v=>x0+(v-1)*step;
+  el("rect",{x:X(4)-step/2,y:0,width:step*4,height:H-24,fill:"var(--sunk)",rx:4},s);
+  g[1].forEach((r,i)=>{const y=12+i*26;const row=el("g",{class:"row","data-v":r[1]},s);el("rect",{class:"hl",x:0,y:y-12,width:W,height:24,rx:5,fill:"transparent","fill-opacity":.6},row);txt(row,0,y,r[0],"lab");el("line",{x1:X(1),x2:X(10),y1:y,y2:y,stroke:"var(--line)"},row);
+   const ext=r[1]===10||r[1]===1;delay(el("circle",{class:"pop mk",cx:X(r[1]),cy:y,r:7.5,fill:ext?"var(--accent)":"var(--surface)",stroke:"var(--accent)","stroke-width":2},row),i*40);
+   const t=txt(row,X(r[1]),y+.5,r[1],"","middle");t.setAttribute("style",`font-size:9px;pointer-events:none;fill:${ext?"var(--surface)":"var(--ink)"}`);
+   tipAttr(row,r[0]+" · "+r[1]+" of 10",r[2]+(ext?" An extreme score: only about 2% of managers score this far out.":""));});
+  [1,4,7,10].forEach(v=>txt(s,X(v),H-10,v,"","middle"));applyOpq();});});
+ let opqF="all";function applyOpq(){document.querySelectorAll("svg.opq").forEach(s=>{s.classList.toggle("dim",opqF!=="all");s.querySelectorAll(".row").forEach(r=>{const v=+r.dataset.v;r.classList.toggle("keep",opqF==="ext"?(v===1||v===10):opqF==="hi"?v>=8:opqF==="lo"?v<=3:false);});});}
+ window.applyOpq=applyOpq;const bs=document.querySelectorAll("#p-opq .seg");bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>x.setAttribute("aria-pressed",x===b));opqF=b.dataset.f;applyOpq();}));
+})();
+
+/* RA */
+const ra=[["Optimism",96,"Expects good outcomes; stays upbeat after setbacks. Flagged as sometimes naive."],["Self-confidence",90,"Strong faith in his own ability. Flagged: can over-estimate it."],["Visionary leadership",90,"Focuses on the future state and the path to it."],["Work drive",90,"Works long and irregular hours when needed."],["Emotional stability",76,"Handles pressure without getting frazzled."],["Extroversion",76,"Sociable and expressive; encourages sharing ideas."],["Integrity",76,"Honest and ethical on the job."],["Orderliness",76,"Methodical and organised with tasks and data."],["Assertive leadership",70,"Directive; takes initiative in groups."],["Dependability",70,"Reliable and trustworthy in meeting commitments."],["Managerial human relations",70,"Respects subordinates' feelings; uses praise and recognition."],["Conscientiousness",64,"Honours commitments and expectations."],["Openness",64,"Progressive; open to new ways of working."],["Agreeableness",49,"Usually easy to get along with, but can be stubborn."],["Teamwork",49,"Comfortable alone or in a team; could push more cooperation."],["Task structuring",23,"Gives people wide latitude; less goal-setting and tracking."],["Impression management",16,"Presents himself accurately; doesn't put on a front."],["Extrinsic motivation",10,"Money isn't the main driver; the work itself is."]];
+chart("c-ra",300,(s,W)=>{const narrow=W<600;const rh=narrow?46:36.5,top=narrow?6:0;const H=Math.round(ra.length*rh+top+34);s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ const x0=narrow?0:210,w=narrow?W:W-220;const bw=w/5;const bands=bw<80?["Low","Below","Avg","Above","High"]:["Low","Below avg","Average","Above avg","High"];
+ bands.forEach((b,i)=>{el("rect",{x:x0+bw*i+1,y:0,width:bw-2,height:H-28,rx:4,fill:i===2?"var(--sunk)":"transparent",stroke:"var(--line)"},s);txt(s,x0+bw*i+bw/2,H-12,b,"","middle");});
+ ra.forEach((r,i)=>{const y=narrow?top+i*rh+30:18+i*rh;const g=el("g",{class:"row"},s);
+  el("rect",{class:"hl",x:narrow?0:0,y:narrow?y-26:y-16,width:narrow?W:205,height:narrow?40:32,rx:5,fill:"transparent","fill-opacity":narrow?.5:1},g);
+  txt(g,narrow?8:6,narrow?y-14:y,r[0],"lab");const x=x0+w*r[1]/100;const col=r[1]>=60?"var(--accent)":r[1]>=40?"var(--faint)":"var(--mid)";
+  el("rect",{x:x0,y:y-12,width:w,height:24,fill:"transparent"},g);
+  delay(el("line",{class:"gx",x1:Math.min(x0+w/2,x),x2:Math.max(x0+w/2,x),y1:y,y2:y,stroke:col,"stroke-width":3,"stroke-linecap":"round",opacity:.5,style:`transform-origin:${x>=x0+w/2?"left":"right"} center`},g),i*30);
+  const dg=delay(el("g",{class:"pop"},g),200+i*30);el("rect",{class:"mk",x:x-6.5,y:y-6.5,width:13,height:13,transform:`rotate(45 ${x} ${y})`,fill:col},dg);
+  tipAttr(g,r[0],r[2]);});});
+/* bell curve */
+function invN(p){const a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-.00778489400243029,-.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[.00778469570904146,.32246712907004,2.445134137143,3.75440866190742];const pl=.02425;let q,r;
+ if(p<pl){q=Math.sqrt(-2*Math.log(p));return(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+ if(p>1-pl){q=Math.sqrt(-2*Math.log(1-p));return-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);}
+ q=p-.5;r=q*q;return(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);}
+function cdf(z){const t=1/(1+.2316419*Math.abs(z));const d=.3989423*Math.exp(-z*z/2);const p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p;}
+chart("c-bell",280,(s,W)=>{s.setAttribute("viewBox",`0 0 ${W} 210`);const x0=18,w=W-36,base=160,H=128,X=z=>x0+w*(z+3)/6,Y=z=>base-H*Math.exp(-z*z/2);
+ let dpath=`M${X(-3)},${base}`;for(let z=-3;z<=3.001;z+=.05)dpath+=` L${X(z).toFixed(1)},${Y(z).toFixed(1)}`;dpath+=` L${X(3)},${base} Z`;
+ const cp=el("clipPath",{id:"bellclip"},el("defs",{},s));el("path",{d:dpath},cp);el("path",{d:dpath,fill:"var(--sunk)"},s);
+ const bands=[[.60,.69,"var(--mid)","Verbal reasoning · 60th–69th percentile","9 of 17 correct, in his second language."],[.80,.89,"var(--accent)","Abstract reasoning · 80th–89th percentile","10 of 14 correct: patterns and relationships in symbols."],[.95,.999,"var(--hi)","Numeric reasoning · top 5%","13 of 13 correct, a perfect score."]];
+ const g=el("g",{"clip-path":"url(#bellclip)"},s);
+ bands.forEach((b,i)=>{const z1=invN(b[0]),z2=invN(b[1]);tipAttr(delay(el("rect",{class:"gx",x:X(z1),y:0,width:X(Math.min(z2,3))-X(z1),height:base,fill:b[2],"fill-opacity":.75,style:"transform-origin:left center"},g),i*150),b[3],b[4]);});
+ el("path",{d:dpath,fill:"none",stroke:"var(--faint)","stroke-width":1.2,"pointer-events":"none"},s);
+ el("line",{x1:X(0),x2:X(0),y1:base-H-6,y2:base,stroke:"var(--ink)","stroke-dasharray":"3 3","pointer-events":"none"},s);txt(s,X(0),base-H-14,"Average","","middle");
+ el("line",{x1:x0,x2:x0+w,y1:base,y2:base,stroke:"var(--line)"},s);
+ [[-2,"2nd"],[-1,"16th"],[0,"50th"],[1,"84th"],[2,"98th"]].forEach(t=>txt(s,X(t[0]),base+16,t[1],"","middle"));txt(s,x0+w/2,base+34,"PERCENTILE","cap","middle");
+ const cur=el("line",{x1:0,x2:0,y1:12,y2:base,stroke:"var(--ink)","stroke-width":1,opacity:0,"pointer-events":"none"},s);const ct=txt(s,0,6,"","val","middle");ct.setAttribute("pointer-events","none");
+ s.onpointermove=e=>{const r=s.getBoundingClientRect();const vx=(e.clientX-r.left)*W/r.width;if(vx<x0||vx>x0+w){cur.setAttribute("opacity",0);ct.textContent="";return;}const z=(vx-x0)/w*6-3;const p=Math.min(99,Math.max(1,Math.round(cdf(z)*100)));cur.setAttribute("x1",vx);cur.setAttribute("x2",vx);cur.setAttribute("opacity",.6);ct.setAttribute("x",Math.min(Math.max(vx,60),W-60));ct.textContent=p+"th percentile";};
+ s.onpointerleave=()=>{cur.setAttribute("opacity",0);ct.textContent="";};});
+/* SST ladder */
+chart("c-sst",280,(s,W)=>{const lv=[["1","Direct output","Hands-on, prescribed tasks"],["2","Supervision","Running a team's daily work"],["3","Systems","Managing whole processes"],["4","General management","Integrating several functions"],["5","Strategic","Setting business direction"]];
+ const narrow=W<640;if(narrow)s.setAttribute("viewBox",`0 0 ${W} ${5*48}`);else s.setAttribute("viewBox",`0 0 ${W} 132`);const gap=7,bw=(W-4*gap)/5;
+ lv.forEach((l,i)=>{const on=i===4;let x,y,bwid,h;if(narrow){bwid=W*(0.6+0.1*i);x=0;y=i*48;h=42;}else{bwid=bw;x=i*(bw+gap);h=64+i*14;y=128-h;}
+  const g=el("g",{class:"row"},s);delay(el("rect",{class:"pop mk",x,y,width:bwid,height:h,rx:8,fill:on?"var(--accent)":"var(--surface)",stroke:on?"var(--accent)":"var(--line)"},g),i*90);
+  const parts=narrow?[txt(g,x+12,y+15,"Level "+l[0]+" · "+l[1],"labb"),txt(g,x+12,y+31,l[2],"")]:[txt(g,x+12,y+16,"LEVEL "+l[0],"cap"),txt(g,x+12,y+33,l[1],"labb"),txt(g,x+12,y+49,l[2],"")];
+  parts.forEach((t,k)=>t.setAttribute("style",(on?"fill:var(--surface);":"")+(k===parts.length-1?"font-family:var(--f-body);font-size:10.5px":"")));
+  tipAttr(g,"Level "+l[0]+" · "+l[1],on?"Wouter's current and potential level: the complexity typical of executives who set long-term direction.":l[2]+".");});});
+/* subjects */
+const subj={"Year 1":[["Analogue Electronics",81],["Digital Electronics",75],["Electrical Engineering",79],["Engineering Mathematics",80],["Engineering Science",75],["Professional Studies",77],["Software Engineering",78]],
+"Year 2":[["Analog Electronics 2A",74],["Analog Electronics 2B",59],["Commercial Networks",74],["Control Systems",59],["Digital Electronics 2A",69],["Digital Electronics 2B",80],["Electronic Communication",68],["Electrical Engineering",76],["Engineering Mathematics",62],["Engineering Science 2",75],["Software Engineering 2A",94],["Software Engineering 2B",81]],
+"Year 3":[["Digital Electronics 3",94],["Modelling and Simulation",77],["PCB Design",96],["Power Electronics",72],["Project Management",81],["Software Engineering 3",83],["Work-integrated learning",84]]};const yavg={"Year 1":78.2,"Year 2":72.6,"Year 3":83.9};
+chart("c-subj",280,(s,W)=>{s.setAttribute("viewBox",`0 0 ${W} 200`);const x0=56,w=W-x0-34,X=v=>x0+w*(v-50)/50;
+ el("rect",{x:X(75),y:6,width:X(100)-X(75),height:168,fill:"var(--hi-soft)",rx:4},s);txt(s,X(87.5),16,"DISTINCTION","cap","middle");
+ [50,60,70,80,90,100].forEach(v=>{el("line",{x1:X(v),x2:X(v),y1:24,y2:174,stroke:"var(--line)"},s);txt(s,X(v),188,v,"","middle");});
+ let k=0;Object.keys(subj).forEach((yr,i)=>{const y=52+i*50;txt(s,0,y,yr,"lab");const seen={};subj[yr].forEach(sj=>{const v=sj[1];seen[v]=(seen[v]||0)+1;const off=(seen[v]-1)*9-(seen[v]>1?4:0);
+  tipAttr(delay(el("circle",{class:"pop mk",cx:X(v),cy:y+off-4,r:5.5,fill:v>=75?"var(--hi)":"var(--accent-2)","fill-opacity":.9},s),k++*25),sj[0]+" · "+v+"%",v>=75?"Pass with distinction.":"Pass.");});
+  const xa=X(yavg[yr]);tipAttr(el("rect",{x:xa-6,y:y+12,width:12,height:12,transform:`rotate(45 ${xa} ${y+18})`,fill:"var(--ink)"},s),yr+" average · "+yavg[yr]+"%","Credit-weighted across all subjects that year.");txt(s,xa+12,y+18,yavg[yr],"val");});});
+/* dumbbell */
+chart("c-db",280,(s,W)=>{s.setAttribute("viewBox",`0 0 ${W} 200`);const d=[["Year 2",81.5,64.2],["Year 3",85.5,81.2]];const x0=60,w=W-x0-50,X=v=>x0+w*(v-50)/50;
+ [50,60,70,80,90,100].forEach(v=>{el("line",{x1:X(v),x2:X(v),y1:20,y2:150,stroke:"var(--line)"},s);txt(s,X(v),164,v,"","middle");});
+ d.forEach((r,i)=>{const y=55+i*60;txt(s,0,y,r[0],"labb");delay(el("line",{class:"gx",x1:X(r[2]),x2:X(r[1]),y1:y,y2:y,stroke:"var(--faint)","stroke-width":4,"stroke-linecap":"round",style:"transform-origin:left center"},s),i*150);
+  tipAttr(el("circle",{class:"mk",cx:X(r[2]),cy:y,r:8,fill:"var(--mid)"},s),r[0]+" exams · "+r[2]+"%","Average of final exam marks across the year.");
+  tipAttr(el("circle",{class:"mk",cx:X(r[1]),cy:y,r:8,fill:"var(--hi)"},s),r[0]+" coursework · "+r[1]+"%","Average semester mark: assignments, tests and practical work.");
+  txt(s,X(r[2]),y-18,"Exam "+r[2],"","middle");txt(s,X(r[1]),y+20,"Semester "+r[1],"","middle");txt(s,W,y,"−"+(r[1]-r[2]).toFixed(1),"val","end");});
+ txt(s,W,190,"GAP","cap","end");});
+/* gantt */
+const gantt=[["Study","DF Malan High School",2015,2021,"hi","Matric 2020 with multiple distinctions; top subject Engineering Graphics and Design (88%)."],["Study","Diploma in Electronic Engineering",2022,2025,"hi","NewBridge Graduate Institute, NQF 6, graduated with distinction."],["Study","UCT Project Management",2024.29,2024.53,"hi","Advanced Project Management short course, with distinction."],
+["Work","Cool Runnings Toboggan Park",2015,2017.67,"ac","Marshal and cashier; ride control and point of sale. First job, at 13."],["Work","Blasting assistant (holidays)",2015,2020,"ac","Holiday contract work in Gauteng: blasting preparation, safety and coordination.",1],["Work","Roco-Mama, waiter",2017,2019,"ac","Weekends and holidays in a high-paced restaurant."],["Work","Property admin (part-time)",2018,2026.95,"ac","Filing, documentation, meter readings, data processing and court courier for several property firms.",0,1],["Work","Butler's Pizza",2020.2,2021,"ac","Delivery driver during lockdown."],["Work","Pick n Pay",2021.2,2022,"ac","COVID-19 contract: hygiene operations in a busy store."],["Work","Donix, embedded intern",2024.5,2025.15,"ac","Designed and tested PCBs, programmed embedded systems. Offered a full-time role; left to focus on his startup."],["Work","CubeSpace Satellite Systems",2025.6,2026.95,"ac","Industrialisation Technician: magnetorquer production, supplier industrialisation, quality and planning.",0,1],
+["Ventures","Axiomx RxD (founder)",2023,2026.95,"mid","Smart-controlled escape-room props and IoT automation for Tyger Valley Mall Escape Rooms.",0,1],["Ventures","NIVI Bakes (co-founder)",2026.55,2026.95,"mid","Family baking brand: brand, costing, invoicing and order systems.",0,1]];
+let ganttBars=[],ganttX=null,ganttBand=null;
+chart("c-gantt",640,(s,W)=>{const x0=220,w=W-x0-18,y0=24,X=t=>x0+w*(t-2015)/12.1;ganttX=X;const col={hi:"var(--hi)",ac:"var(--accent)",mid:"var(--mid)"};
+ ganttBand=el("rect",{x:X(2024),y:y0-6,width:X(2016)-X(2015),height:10,fill:"var(--accent-soft)",rx:4},s);
+ let grp="";let y=y0;ganttBars=[];gantt.forEach((g,i)=>{if(g[0]!==grp){grp=g[0];txt(s,0,y+2,grp.toUpperCase(),"cap");y+=14;}
+  const row=el("g",{class:"row"},s);el("rect",{class:"hl",x:0,y:y-2,width:W,height:20,rx:5,fill:"transparent"},row);txt(row,12,y+8,g[1],"lab");const xa=X(g[2]),xb=X(g[3]);
+  delay(el("rect",{class:"gx mk",x:xa,y:y+1,width:Math.max(4,xb-xa),height:14,rx:4,fill:col[g[4]],"fill-opacity":g[6]?.45:.9,style:"transform-origin:left center"},row),i*50);
+  if(g[7])el("path",{d:`M${xb+2},${y+1} l7,7 l-7,7 z`,fill:col[g[4]]},row);
+  const a=Math.floor(g[2]),b=Math.floor(g[3]-.01);const yrs=g[3]>=2026.9?a+"–now":(b>a?a+"–"+b:String(a));tipAttr(row,g[1]+" · "+yrs,g[5]);ganttBars.push([row,g[2],g[3]]);y+=22;});
+ for(let yr=2015;yr<=2027;yr++){el("line",{x1:X(yr),x2:X(yr),y1:y0-6,y2:y+4,stroke:"var(--line)","pointer-events":"none"},s);if(yr<2027)txt(s,X(yr)+2,y0-14,"’"+String(yr).slice(2),"");}
+ s.setAttribute("viewBox",`0 0 ${W} ${y+10}`);ganttBand.setAttribute("height",y-y0+12);updYear();});
+function updYear(){if(!ganttX)return;const v=+$("yr").value;ganttBand.setAttribute("x",ganttX(v));ganttBand.setAttribute("width",ganttX(2016)-ganttX(2015));let n=0;ganttBars.forEach(b=>{const on=b[1]<v+1&&b[2]>v;b[0].style.opacity=on?1:.28;if(on)n++;});$("yrout").textContent=v+" · "+n+" running at once";}
+$("yr").addEventListener("input",updYear);updYear();
+/* cubespace log */
+(function(){
+const areas={prod:["Production","var(--accent-soft)","var(--accent)"],qual:["Quality","var(--hi-soft)","var(--hi)"],npd:["New product","var(--mid-soft)","var(--mid)"],sup:["Suppliers","var(--lo-soft)","var(--lo)"],sys:["Systems and data","var(--sunk)","var(--muted)"],fac:["Facilities and projects","var(--accent-soft)","var(--accent)"]};
+const kpi=[["+50%","Daily output modelled","Time study found the 65-minute curing step was the bottleneck at about 6 units a day. Batching the oven moves the constraint and lifts the model to about 9."],["100%","First-time quality held","Kept a protective sleeving step on the data: first-time quality fell below 80% without it and stayed at 100% with it."],["2.9×","Demand growth planned","Capacity and takt analysis across the whole magnetorquer range, using quarterly demand through 2028."],["4","Subcontractors on one standard","One quality and delivery requirements standard for four local harness subcontractors."],["4","Part numbers through FAI","First article inspections and process audits on four harness part numbers during supplier site visits."]];
+const log=[
+["prod","Found the production bottleneck and modelled a fix","Ran time studies on magnetorquer production and built a line-balancing and timeline tool. Curing (65 min) capped output at about 6 units a day.","Oven batching shifts the constraint to final assembly: about 9 units a day in the model."],
+["prod","Planned capacity for the whole product range to 2028","Takt-time and capacity analysis across every magnetorquer variant, from quarterly demand data, with interactive takt and demand calculators.","About 2.9× portfolio growth, with the highest-volume product identified."],
+["prod","Set the winding machine strategy","Moved the smallest torquers to manual winding because of instability on the automatic winder, keeping larger units automatic, with large upfront batches to cut the risk.","A stable process for small units without stopping the automatic line."],
+["prod","Standardised tools and equipment across five work centres","Consolidated tool and equipment lists for the NanoSat and SmallSat assembly manuals, split across first assembly, winding, final assembly, dipole testing and oven.","One maintained list per work centre, ready for the ERP."],
+["qual","Defended a process step with first-time-quality data","Built the case for keeping protective heat-shrink sleeving on SmallSat torquers, then drafted a design change to remove the need for it by design.","First-time quality below 80% without it, 100% with it."],
+["qual","Set appearance acceptance criteria to cut cosmetic rework","Scoped clear acceptance criteria for Kapton tape appearance, so cosmetic double-winding marks stop triggering unnecessary rework.","Less rework on parts that already meet function."],
+["qual","Caught a test script failing good units","Found the test script failing units whose resistance readings were inside the interface-control limits, and set out next steps with the software owner.","Good units stop failing test; the fault is fixed at source."],
+["qual","Ran a low-outgassing materials study","Prepared the test approach for protecting enamelled wire with low-outgassing materials, laid out for a team decision.","Space-grade material choice backed by a planned test."],
+["npd","Wrote the 28V torquer process validation plan for design review","Validation plan for the new 28V magnetorquers ahead of critical design review, including qualifying a direct temperature measurement device to replace an assumption-based cooling approach.","Process decisions based on measured temperatures, not assumptions."],
+["npd","Testing design improvements on 28V development units","Running tests on an improved collar revision on the 28V development units before it is considered for the existing range.","Design changes proven on new product first."],
+["sup","Wrote the subcontractor quality and delivery standard","One requirements standard for four local harness subcontractors: first article inspection, nonconformance handling, AQL sampling, crimp pull tests, thermal cycling acceptance, traceability labelling, packaging, certificates of conformance and five-year records.","Every local harness supplier now builds to the same rules."],
+["sup","Ran supplier site visits, FAIs and process audits","Planned and ran a supplier visit trip across South African cities, carrying out first article inspections and process audits on four harness part numbers, including at a connector manufacturer. Planned the itinerary and travel budget.","Suppliers qualified on site, not just on paper."],
+["sup","Negotiated with suppliers and set the sourcing strategy","Ran RFQs and supplier negotiations for harness subcontracting, set an interim supplier and agreed a blended supplier strategy. Kept each supplier's details private from the others.","Supply secured now, with competition and backup built in."],
+["sup","Drove equipment improvements with a machine supplier","Specified software improvements for the winding machine supplier: pause and resume with position memory, and fine real-time feeder speed control.","A better machine for the production line, requested in the supplier's terms."],
+["sup","Led harness subcontracting stakeholder meetings","Prepared the agenda and drove the internal stakeholder meeting for the harness subcontracting programme.","Engineering, quality and purchasing aligned on one plan."],
+["sys","Automated a rework stock conversion with full lot traceability","Worked with the team to build an ERP automation converting sandblasted processed parts back to raw stock; tested on the development database, then ran it on the live system himself.","Rework handled in the ERP without losing traceability."],
+["sys","Rolled out a new part-numbering structure","Applied the new product-structure scheme for raw, processed and stock-build parts, documenting each change with an engineering change order.","Clean, consistent part structures across products."],
+["sys","Rebuilt product configuration reports in the ERP","Rewrote the option-sheet report templates for two configurable products against their source configuration workbooks, with clear rules for edge cases.","Configuration sheets generated from the ERP, not by hand."],
+["sys","Built a fillable delivery report","Turned the product delivery report into a fillable PDF covering order overview, health-check tables and QA sign-off.","Faster, more consistent delivery paperwork."],
+["fac","Facility expansion","Part of the work to expand the CubeSpace facility through the basement expansion project.","[Add scope and outcome]"],
+["fac","Project management across all of the above","Coordinated suppliers, internal stakeholders, schedules and decisions across these projects, backed by a UCT Advanced Project Management course with distinction.","Several parallel workstreams kept moving at once."]];
+const kh=$("cskpi");kpi.forEach((k,i)=>{const d=document.createElement("div");d.className="k lift fade";d.style.animationDelay=(i*60)+"ms";d.innerHTML=`<b>${k[0]}</b><span>${k[1]}</span>`;tipAttr(d,k[0]+" · "+k[1],k[2]);kh.appendChild(d);});
+const lh=$("cslog");log.forEach(l=>{const a=areas[l[0]];const d=document.createElement("details");d.className="cs";d.dataset.a=l[0];
+ d.innerHTML=`<summary><span class="area" style="background:${a[1]};color:${a[2]}">${a[0]}</span><b>${l[1]}</b><span class="caret">›</span></summary><div class="detail">${l[2]}<span class="imp"><b>Result:</b> ${l[3]}</span></div>`;lh.appendChild(d);});
+const fh=$("csf");const counts={};log.forEach(l=>counts[l[0]]=(counts[l[0]]||0)+1);
+[["all","All "+log.length]].concat(Object.keys(areas).map(k=>[k,areas[k][0]+" "+counts[k]])).forEach((f,i)=>{const b=document.createElement("button");b.className="seg";b.textContent=f[1];b.setAttribute("aria-pressed",i===0);
+ b.addEventListener("click",()=>{fh.querySelectorAll(".seg").forEach(x=>x.setAttribute("aria-pressed",x===b));lh.querySelectorAll(".cs").forEach(c=>{c.hidden=!(f[0]==="all"||c.dataset.a===f[0]);});});fh.appendChild(b);});
+})();
+
+/* tools */
+[["Python","Scripting, data and automation; PDF and production tooling."],["C / C++","Embedded firmware for microcontrollers."],["Delphi / Lazarus","Desktop application development."],["PCB design","His best diploma subject, 96%."],["Embedded systems","Diploma focus and internship work at Donix."],["IoT automation","Smart-controlled props at Axiomx RxD."],["Odoo MRP","Report templates, rework automation and product structures at CubeSpace."],["Line balancing","Time studies and bottleneck analysis for torquer production."],["Takt and capacity","Portfolio capacity planning through 2028."],["FAI and audits","First article inspections and supplier process audits on site."],["Supplier negotiation","RFQs, negotiation and sourcing strategy for harness subcontracting."],["Process validation","Validation planning for the 28V magnetorquers ahead of design review."],["Project management","UCT short course with distinction; 81% in the diploma subject."]].forEach(t=>{const c=document.createElement("span");c.className="chip lift";c.textContent=t[0];c.style.cursor="pointer";tipAttr(c,t[0],t[1]);$("tools").appendChild(c);});
+
+/* strengths / dev */
+function list(id,data,cls){const c=$(id);data.forEach(d=>{const r=document.createElement("details");r.className="item";const pip=[1,2,3,4].map(k=>`<b class="${k<=d[2]?"on":""}"></b>`).join("");
+ r.innerHTML=`<summary><div><b class="small">${d[0]}<span class="caret">›</span></b><span class="tiny muted">${d[1]}</span></div><span class="pips ${cls}" title="${d[2]} of 4 sources">${pip}</span></summary><div class="detail">${d[3]}</div>`;c.appendChild(r);});}
+list("str",[["Drive and work ethic","Industriousness 98th, Achieving 10, work drive high, working since 13",4,"In practice: finishes what he starts, works long hours by choice, and holds others to the same pace."],["Composure under pressure","Neuroticism 7th, Worrying 1, emotional stability above average",4,"In practice: gets sharper when things break. A good person to put on a failing line or a supplier crisis."],["Leadership presence","Assertiveness 99th, Controlling 8, assertive and visionary leadership high",4,"In practice: takes the lead in groups, sets direction and pushes decisions through."],["Innovation and systems thinking","Openness 99th, Innovative 10, bottleneck and line-balancing work",4,"In practice: redesigns processes rather than patching them, and builds tools to make the fix stick."],["Quantitative and spatial ability","Numeric 13/13, COPAS numerical and spatial 8, PCB design 96%",3,"In practice: quick with capacity, takt and cost models; strong at layout and hardware design."],["Integrity and sincerity","RA integrity above average, low impression management, references",3,"In practice: says what he thinks and doesn't play politics. Keeps confidences."],["Fast, confident decisions","Decisive 10, self-confidence high, reference letter",3,"In practice: unblocks work quickly. Best paired with a check on big, irreversible calls."],["Persuasion and negotiation","Persuasive 10; little formal sales exposure yet",1,"In practice: enjoys making the case and changing minds. An undeveloped asset worth training."]],"");
+list("dev",[["Tact and diplomacy","Politeness 0th, Caring 2, flagged as too frank (2025)",3,"Looks like: correct points that land badly. Try: say why it matters to them first, then the critique."],["Patience with slower people","Low agreeableness; people close to him name it",3,"Looks like: visible frustration when others move at a normal pace. Try: ask what's blocking them before pushing."],["Structuring delegated work","Task structuring below average; work comes back below standard",2,"Looks like: handing over with the brief still in his head. Try: a five-line written brief every time."],["Staying engaged on routine work","Intellect 97th, variety seeking; flagged in 2025",2,"Looks like: energy drops once the problem is solved. Try: hand off the steady state and take the next problem."],["Detail and rule compliance (preference)","Detail conscious 3, Rule following 1",1,"Looks like: skipping steps he thinks are pointless. Try: change the rule formally, or give sign-off to a partner."],["Over-confidence and optimism","Flagged in 2025; OPQ optimism is average",1,"Looks like: committing to a plan before testing it. Try: one sceptic reviews every big bet."]],"mid");
+
+/* fit */
+const fit=[["Strong fit","strong"],["Operations or industrialisation lead","Systems, pace, ownership, calm under pressure",93,"var(--hi)","strong","Uses his drive, systems thinking and composure every day, with a visible output and room to redesign."],["New product introduction / hardware design engineer","His stated ideal job; creative and practical",90,"var(--hi)","strong","Combines his openness, spatial ability and PCB strength, and ends in a finished product, his greatest satisfaction."],["Founder or general manager","Drive, vision, decisiveness, risk tolerance",88,"var(--hi)","strong","Matches the entrepreneur pattern in research. Needs a strong number two on detail and people care."],["Technical sales and business development","Persuasive 10, assertive, numerate; needs training",80,"var(--hi)","strong","He enjoys persuading and is credible with engineers. Experience, not temperament, is the gap."],["Workable","mid"],["Programme or project manager","Strategic and organised; needs a detail partner",76,"var(--accent)","mid","Good at direction and planning; the tracking and status-chasing parts will bore him."],["Isolated software development","An extravert who wants to lead and see the product",48,"var(--mid)","mid","He codes well (94% in software engineering) but would miss leading and hardware."],["Poor fit","poor"],["Quality compliance auditor","Rule following 1, detail preference 3",35,"var(--lo)","poor","He has the detail ability, but enforcing rules all day runs against every preference he has."],["Routine production operator","Bored by repetition; under-uses his ability",20,"var(--lo)","poor","Work complexity level 1 against his measured level 5."],["Counselling or care roles","Caring 2, agreeableness 3rd",15,"var(--lo)","poor","Roles built on patience and emotional support use his weakest traits."]];
+(function(){const fe=$("fit");fit.forEach(f=>{if(f.length===2){const h=document.createElement("div");h.className="fitgroup";h.dataset.g=f[1];h.textContent=f[0];fe.appendChild(h);return;}
+ const r=document.createElement("details");r.className="fit";r.dataset.g=f[4];r.innerHTML=`<summary><div><b class="small">${f[0]}<span class="caret">›</span></b><div class="tiny muted">${f[1]}</div></div><div class="bar"><b style="width:${f[2]}%;background:${f[3]}"></b></div><span class="num small" style="text-align:right">${f[2]}</span></summary><div class="detail">${f[5]}</div>`;fe.appendChild(r);});
+ const bs=document.querySelectorAll("#fitf .seg");bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>x.setAttribute("aria-pressed",x===b));const f=b.dataset.f;fe.querySelectorAll("[data-g]").forEach(e=>{e.hidden=!(f==="all"||e.dataset.g===f);});}));})();
+
+/* room of 100 + you slider */
+const room=[["Conscientiousness",99,"More conscientious than 99"],["Openness",99,"More open than 99"],["Assertiveness",99,"More assertive than 99"],["Calmness",93,"Calmer than 93"],["Agreeableness",3,"More agreeable than only 3"]];
+(function(){const rm=$("room");const rows=[];room.forEach(r=>{const d=document.createElement("div");d.className="room";const me=Math.min(100,r[1]+1);let dots="";for(let k=1;k<=100;k++)dots+=`<i class="${k===me?"me":(k<me?"f":"")}"></i>`;
+ d.innerHTML=`<div class="rl"><b class="small">${r[0]}</b><div class="tiny muted">${r[2]}</div></div><div class="dots" aria-hidden="true">${dots}</div><span class="num small" style="text-align:right">${r[1]}th</span>`;
+ tipAttr(d,r[0]+" · "+r[1]+"th percentile",`${r[2]} people in every 100. Blue dots are the people he ranks above.`);rm.appendChild(d);rows.push(d);});
+ const tb=$("youtrait");let sel=0;const sl=$("you"),out=$("youout");
+ function upd(){const v=+sl.value;const w=room[sel][1];out.textContent=v+"th · "+(v>w?"above Wouter":v===w?"level with Wouter":"below Wouter")+" on "+room[sel][0].toLowerCase();
+  rows.forEach((d,i)=>{d.classList.toggle("you",i===sel);d.querySelectorAll(".dots i").forEach((dot,k)=>dot.classList.toggle("you",i===sel&&k+1===v));});}
+ room.forEach((r,i)=>{const b=document.createElement("button");b.className="seg";b.textContent=r[0];b.setAttribute("aria-pressed",i===0);b.addEventListener("click",()=>{sel=i;tb.querySelectorAll(".seg").forEach((x,j)=>x.setAttribute("aria-pressed",j===i));upd();});tb.appendChild(b);});
+ rows.forEach((d,i)=>d.addEventListener("click",()=>{sel=i;tb.querySelectorAll(".seg").forEach((x,j)=>x.setAttribute("aria-pressed",j===i));upd();}));
+ sl.addEventListener("input",upd);upd();})();
+
+/* rarity */
+chart("c-rare",280,(s,W)=>{s.setAttribute("viewBox",`0 0 ${W} 150`);const d=[["OPQ scales at 1 or 10",10,1.5,32,"10 of 32 scales at the very ends. With a normal spread about 4.6% of scales land there, so about 1.5 would be expected."],["Big Five aspects beyond 10th/90th",7,2,10,"7 of 10 aspects outside the middle 80%. About 2 would be expected."]];const x0=4,w=W-x0-110;
+ d.forEach((r,i)=>{const y=14+i*66;const g=el("g",{class:"row"},s);el("rect",{class:"hl",x:0,y:y-12,width:W,height:58,rx:8,fill:"transparent"},g);txt(g,x0,y,r[0],"labb");const X=v=>x0+w*v/r[3];
+  el("rect",{x:x0,y:y+12,width:w,height:14,rx:4,fill:"var(--sunk)"},g);delay(el("rect",{class:"gx",x:x0,y:y+12,width:X(r[1])-x0,height:14,rx:4,fill:"var(--accent)",style:"transform-origin:left center"},g),i*150);txt(g,X(r[1])+8,y+19,"Wouter "+r[1],"val");
+  delay(el("rect",{class:"gx",x:x0,y:y+30,width:X(r[2])-x0,height:8,rx:3,fill:"var(--faint)",style:"transform-origin:left center"},g),300+i*150);txt(g,X(r[2])+8,y+34,"Expected ~"+r[2],"");tipAttr(g,r[0],r[4]);});});
+/* people */
+const ppl=[["Adam Grant","His research on \"disagreeable givers\": blunt people who help others. A model for keeping directness while building trust","Give and Take","people"],
+["Kim Scott","Challenge directly while showing you care. The clearest fix for his top development area","Radical Candor","people"],
+["Chris Voss","Negotiation from an FBI hostage negotiator. Builds on his persuasive score with listening skills","Never Split the Difference","people"],
+["Gwynne Shotwell","President and COO of SpaceX: an operator who runs the machine behind a visionary in space","Her interviews and talks","career"],
+["Eliyahu Goldratt","Theory of Constraints, the method behind his bottleneck work","The Goal","ops"],
+["Elliott Jaques","Creator of the work-complexity levels on his COPAS report; explains what level 5 means for a career","Requisite Organization","career"],
+["Ray Dalio","Radical transparency and checking ideas against other strong minds; suits his candour and his over-confidence risk","Principles","people"],
+["Leila Hormozi","Scaling a company through hiring and accountability systems: delegation, solved with process","Build podcast","ops"],
+["Mark Shuttleworth","South African engineer-founder who built a global tech company from the Western Cape","His story at Thawte and Canonical","career"]];
+(function(){const pb=$("ppl");ppl.forEach(p=>{const tr=document.createElement("tr");tr.dataset.g=p[3];tr.innerHTML=`<td><b>${p[0]}</b></td><td>${p[1]}</td><td class="muted">${p[2]}</td>`;pb.appendChild(tr);});
+ const bs=document.querySelectorAll("#pplf .seg");bs.forEach(b=>b.addEventListener("click",()=>{bs.forEach(x=>x.setAttribute("aria-pressed",x===b));pb.querySelectorAll("tr").forEach(r=>{r.hidden=!(b.dataset.f==="all"||r.dataset.g===b.dataset.f);});}));})();
+
+/* tabs */
+const tabs=document.querySelectorAll("#ptabs button");tabs.forEach(b=>b.addEventListener("click",()=>{tabs.forEach(x=>{x.setAttribute("aria-selected",x===b?"true":"false");$("p-"+x.dataset.t).hidden=x!==b;});hideTip();charts.forEach(f=>f());}));
+/* archetype */
+const archDims=[["Drive","Industriousness 98th percentile",98],["Detail preference","OPQ detail conscious 3/10",25],["Innovation","Openness 99th, innovative 10/10",99],["Assertiveness","Assertiveness 99th percentile",99],["Agreeableness","Agreeableness 3rd percentile",3],["Calm under pressure","Neuroticism 7th percentile",93],["Rule following","OPQ rule following 1/10",5],["Persuasion","OPQ persuasive 10/10",98]];
+const archs=[["Founder","Builds something new and carries the risk",[90,40,85,90,30,85,25,90],"Closest match. Drive, risk tolerance, assertiveness and persuasion all line up. His main gap to the type is agreeableness: even founders are usually warmer than he is."],
+["Inventor","Generates new ideas and designs",[70,40,95,45,45,60,20,45],"Shares the inventor's openness and dislike of rules, but he is far more assertive and persuasive than a typical inventor. He wants to lead the idea, not just have it."],
+["Operator","Runs and steadies an established system",[90,80,55,70,50,80,70,55],"Matches on drive and calm, but a steady-state operator likes detail and rules, and he doesn't. He is the one who redesigns the system, not the one who runs it unchanged."],
+["Specialist","Masters one defined technical field",[75,90,45,35,55,60,80,30],"Weakest match. Specialists prefer precision, rules and staying out of the spotlight, the opposite of his preferences."]];
+const archFit=a=>Math.round(100-a[2].reduce((t,v,i)=>t+Math.abs(v-archDims[i][2]),0)/archDims.length);
+let archSel=0;
+(function(){const list=$("archlist");archs.forEach((a,i)=>{const f=archFit(a);const b=document.createElement("button");b.className="arch";b.setAttribute("aria-pressed",i===0);
+ b.innerHTML=`<b>${a[0]}</b><span class="pct">${f}%</span><span class="d">${a[1]}</span><div class="bar"><b style="width:${f}%;background:${i===0?"var(--hi)":"var(--accent-2)"}"></b></div>`;
+ b.addEventListener("click",()=>{archSel=i;list.querySelectorAll(".arch").forEach((x,j)=>x.setAttribute("aria-pressed",j===i));drawArch(true);});list.appendChild(b);});})();
+let archLast=0;function drawArch(force){const s=$("c-arch");const cw=Math.round(s.parentElement.getBoundingClientRect().width);if(!cw||(!force&&cw===archLast))return;archLast=cw;while(s.firstChild)s.removeChild(s.firstChild);
+ const W=Math.max(280,cw),a=archs[archSel],x0=Math.min(150,W*.42),w=W-x0-16,X=v=>x0+w*v/100,rh=30,H=archDims.length*rh+28;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ $("archname").textContent=a[0];$("archnote").textContent=a[3];
+ [0,50,100].forEach(v=>{el("line",{x1:X(v),x2:X(v),y1:2,y2:H-22,stroke:"var(--line)"},s);txt(s,X(v),H-8,v,"","middle");});
+ archDims.forEach((d,i)=>{const y=16+i*rh,wv=d[2],av=a[2][i];const g=el("g",{class:"row"},s);el("rect",{class:"hl",x:0,y:y-13,width:W,height:26,rx:5,fill:"transparent"},g);txt(g,0,y,d[0],"lab");
+  el("line",{x1:X(0),x2:X(100),y1:y,y2:y,stroke:"var(--line)"},g);
+  delay(el("line",{class:"gx",x1:X(Math.min(wv,av)),x2:X(Math.max(wv,av)),y1:y,y2:y,stroke:Math.abs(wv-av)>30?"var(--lo)":"var(--faint)","stroke-width":3,"stroke-linecap":"round","stroke-opacity":.6,style:"transform-origin:left center"},g),i*40);
+  el("rect",{x:X(av)-6,y:y-6,width:12,height:12,rx:2,fill:"var(--surface)",stroke:"var(--mid)","stroke-width":2},g);
+  delay(el("circle",{class:"pop mk",cx:X(wv),cy:y,r:6.5,fill:"var(--accent)",stroke:"var(--surface)","stroke-width":2},g),100+i*40);
+  tipAttr(g,d[0]+" · Wouter "+wv+", "+a[0].toLowerCase()+" "+av,"Wouter: "+d[1]+". Gap: "+Math.abs(wv-av)+" points.");});}
+charts.push(drawArch);drawArch(true);
+
+/* ideal week */
+const wkTypes={deep:["Hard-problem work","var(--accent)"],people:["People and suppliers","var(--accent-2)"],hands:["Hands-on and building","var(--hi)"],routine:["Routine, batched","var(--faint)"],sport:["Sport and recharge","var(--mid)"]};
+const wkWhy={sport:["Sport","Sport is his first way to recharge. Early slots protect it from the workday."],unblock:["Unblock check","His projects stall most often while waiting on others. Thirty minutes a day to chase every dependency before it slips."],hard:["Hardest problem first","High drive and focus: the hardest open problem gets the first long block, before meetings break up the day."],calls:["Team and supplier calls","Collaboration grouped late morning so it doesn't interrupt deep work."],line:["On the line","He learns best by doing. Time on the floor keeps him close to the real problem."],briefs:["Write briefs, hand off","Task structuring is his lowest manager score. A set slot for five-line briefs cuts delegation rework."],nego:["Supplier and negotiation slot","Persuasive 10/10: negotiation and supplier work use a strength he has barely tapped."],proto:["Prototype or tooling","Building prototypes and tools is where his openness and spatial ability pay off."],coach:["Coaching against the brief","He coaches work back up to standard. Doing it on a schedule stops it eating the week."],next:["Scope the next challenge","Every test flags that routine drains him. Planning the next stretch keeps his drive up."],admin:["Admin, batched","Routine and checking work drains him. One weekly slot contains it; hand off whatever can be."],review:["Weekly review","Checks the week against the top priorities and sets next week's three."]};
+const wk=[[0,6,7,"sport","sport"],[0,7.5,8,"people","unblock"],[0,8,11,"deep","hard"],[0,11,12.5,"people","calls"],[0,13.5,15.5,"hands","line"],[0,15.5,16.5,"people","briefs"],
+[1,7.5,8,"people","unblock"],[1,8,11,"deep","hard"],[1,11,12.5,"people","calls"],[1,13.5,15.5,"people","nego"],[1,15.5,17,"hands","proto"],
+[2,6,7,"sport","sport"],[2,7.5,8,"people","unblock"],[2,8,11,"deep","hard"],[2,11,12.5,"people","calls"],[2,13.5,15.5,"hands","line"],[2,15.5,16.5,"people","coach"],
+[3,7.5,8,"people","unblock"],[3,8,11,"deep","hard"],[3,11,12.5,"people","calls"],[3,13.5,15.5,"people","nego"],[3,15.5,17,"hands","proto"],
+[4,6,7,"sport","sport"],[4,7.5,8,"people","unblock"],[4,8,11,"deep","next"],[4,11,12.5,"people","calls"],[4,13.5,15.5,"routine","admin"],[4,15.5,16.5,"deep","review"]];
+let wkSel=null;
+(function(){const k=$("wkkey");Object.entries(wkTypes).forEach(([t,v])=>{const b=document.createElement("button");b.dataset.t=t;b.setAttribute("aria-pressed","false");b.innerHTML=`<i style="background:${v[1]}"></i>${v[0]}`;
+ b.addEventListener("click",()=>{wkSel=wkSel===t?null:t;k.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.t===wkSel));applyWk();});k.appendChild(b);});})();
+function applyWk(){const s=$("c-week");s.classList.toggle("dim",!!wkSel);s.querySelectorAll(".blk").forEach(b=>b.classList.toggle("keep",b.dataset.t===wkSel));}
+chart("c-week",640,(s,W)=>{const x0=46,days=["Mon","Tue","Wed","Thu","Fri"],cw=(W-x0)/5,t0=6,t1=18,ph=30,top=26,H=top+(t1-t0)*ph+6,Y=t=>top+(t-t0)*ph;s.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ days.forEach((d,i)=>{txt(s,x0+cw*i+cw/2,10,d,"labb","middle");});
+ for(let t=t0;t<=t1;t++){el("line",{x1:x0,x2:W,y1:Y(t),y2:Y(t),stroke:"var(--line)"},s);if(t<t1)txt(s,0,Y(t)+1,String(t).padStart(2,"0")+":00","");}
+ el("rect",{x:x0,y:Y(12.5),width:W-x0,height:ph,fill:"var(--sunk)"},s);txt(s,x0+6,Y(13)-1,"Lunch","cap");
+ wk.forEach((b,i)=>{const [d,a,e,t,k]=b;const x=x0+cw*d+3,y=Y(a)+1.5,h=(e-a)*ph-3,col=wkTypes[t][1];const g=el("g",{class:"blk","data-t":t},s);
+  delay(el("rect",{class:"pop mk",x,y,width:cw-6,height:h,rx:6,fill:col,"fill-opacity":t==="routine"?.55:.9},g),i*18);
+  const lab=txt(g,x+8,y+Math.min(h/2,11),wkWhy[k][0],"");lab.setAttribute("style",`font-family:var(--f-body);font-size:${h<20?10:11}px;fill:${t==="people"||t==="routine"?"var(--ink)":"var(--surface)"};pointer-events:none`);
+  const max=cw-20;while(lab.getComputedTextLength()>max&&lab.textContent.length>3)lab.textContent=lab.textContent.slice(0,-2)+"…";
+  const hh=(e-a);tipAttr(g,wkWhy[k][0]+" · "+["Mon","Tue","Wed","Thu","Fri"][d]+" "+fmt(a)+"–"+fmt(e),wkWhy[k][1]+" ("+wkTypes[t][0].toLowerCase()+", "+hh+"h)");});
+ applyWk();});
+function fmt(t){const h=Math.floor(t),m=Math.round((t-h)*60);return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0");}
+chart("c-wksum",280,(s,W)=>{const tot={};wk.forEach(b=>{tot[b[3]]=(tot[b[3]]||0)+(b[2]-b[1]);});const all=Object.values(tot).reduce((a,b)=>a+b,0);s.setAttribute("viewBox",`0 0 ${W} 58`);let x=0;
+ Object.keys(wkTypes).forEach((t,i)=>{const v=tot[t]||0,w=W*v/all;const g=el("g",{class:"row"},s);delay(el("rect",{class:"gx",x:x+1,y:0,width:Math.max(2,w-2),height:16,rx:4,fill:wkTypes[t][1],"fill-opacity":t==="routine"?.55:.9,style:"transform-origin:left center"},g),i*80);
+  if(w>54){const tt=txt(g,x+w/2,30,Math.round(v/all*100)+"%","val","middle");}tipAttr(g,wkTypes[t][0]+" · "+v+"h a week",Math.round(v/all*100)+"% of the planned week.");x+=w;});
+ txt(s,0,50,"SHARE OF THE WEEK · "+all+"h PLANNED","cap");});
+
+/* view toggle */
+(function(){const vf=$("v-full"),vq=$("v-quick"),q=$("quick"),lab=$("viewlabel");
+ function setView(quick){document.body.classList.toggle("quick",quick);q.hidden=!quick;vf.setAttribute("aria-pressed",!quick);vq.setAttribute("aria-pressed",quick);lab.textContent=quick?"Quick view · 1 screen":"Full report · 10 sections";hideTip();
+  try{history.replaceState(null,"",quick?"#quick":"#overview");}catch(_){}scrollTo(0,0);if(!quick)setTimeout(()=>charts.forEach(f=>f()),30);}
+ vf.addEventListener("click",()=>setView(false));vq.addEventListener("click",()=>setView(true));$("q-open").addEventListener("click",()=>setView(false));
+ if(location.hash==="#quick")setView(true);addEventListener("hashchange",()=>{if(location.hash==="#quick")setView(true);});})();
+
+/* nav */
+const links=[...document.querySelectorAll("#nav a")];
+links.forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();t.scrollIntoView({block:"start"});try{history.replaceState(null,"",a.getAttribute("href"));}catch(_){}}}));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}});},{rootMargin:"-30% 0px -60% 0px"});document.querySelectorAll("main section").forEach(s=>io.observe(s));}
+links[0].classList.add("on");
+})();
+</script>
+
+</body>
+</html>
