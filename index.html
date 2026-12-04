@@ -405,6 +405,53 @@ section{scroll-margin-top:24px}
   .js .rv,.js .title .w>span{opacity:1!important;transform:none!important}
   #totop{transform:none}
 }
+
+/* 16-type section */
+.typehero{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:start}
+.typebadge{background:var(--sunk);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px;position:sticky;top:24px}
+.tcode{font-family:var(--f-display);font-weight:800;font-size:clamp(2.8rem,6vw,3.6rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tcode i{font-style:normal;color:var(--lo)}
+.tname{font-size:.92rem;font-weight:600;color:var(--muted)}
+.typebadge .toolbar{margin-top:6px}
+.tlink{color:var(--accent);text-decoration:none;font-weight:600}
+.tlink:hover{text-decoration:underline}
+.axes{display:flex;flex-direction:column;gap:10px}
+.ax{border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s var(--ease),background-color .2s}
+.ax[open]{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ax.miss{box-shadow:inset 0 0 0 1.5px var(--lo)}
+.ax summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border-radius:18px}
+.ax summary::-webkit-details-marker{display:none}
+.axtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.axtop b{font-size:.98rem}
+.axtop .v{font-family:var(--f-mono);font-size:.8rem;color:var(--muted);white-space:nowrap}
+.axtop .v strong{color:var(--ink);font-weight:500}
+.axline{display:grid;grid-template-columns:96px minmax(0,1fr) 96px;gap:12px;align-items:center;font-size:.82rem}
+.axline .l{text-align:right;color:var(--muted)} .axline .r{color:var(--muted)}
+.axline .won{color:var(--ink);font-weight:650}
+.track{position:relative;height:10px;border-radius:99px;background:var(--sunk)}
+.track::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1.5px;background:var(--faint);opacity:.5;transform:translateX(-50%)}
+.axfill{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--accent);opacity:.9;transform-origin:var(--o,left) center;animation:growX .9s var(--ease) both}
+.axmk{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--surface);box-shadow:0 0 0 3px var(--accent),0 4px 10px -2px rgba(0,0,0,.3);animation:axIn 1s var(--ease) both}
+.ax.miss .axfill{background:var(--lo)} .ax.miss .axmk{box-shadow:0 0 0 3px var(--lo),0 4px 10px -2px rgba(0,0,0,.3)}
+@keyframes axIn{from{left:50%}}
+.axev{padding:0 16px 14px;display:flex;flex-direction:column;gap:6px;animation:fadeUp .3s var(--ease) both}
+.ev{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;gap:10px;align-items:center;font-size:.84rem;padding:4px 0;border-top:1px dashed var(--line)}
+.ev .src{font-family:var(--f-mono);font-size:.72rem;color:var(--faint)}
+.ev .mini{height:6px;border-radius:99px;background:var(--sunk);position:relative;overflow:hidden}
+.ev .mini b{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--accent-2)}
+.ev .n{font-family:var(--f-mono);font-size:.78rem;text-align:right}
+.axnote{font-size:.84rem;color:var(--ink);padding-top:4px}
+.tsum{display:flex;flex-wrap:wrap;gap:8px}
+.tsw{display:grid;grid-template-columns:150px minmax(0,1fr) 104px;gap:14px;align-items:start;padding:12px 4px;border-top:1px solid var(--line)}
+.tsw .t b{display:block;font-size:.94rem}
+.tsw .t span{font-family:var(--f-mono);font-size:.7rem;color:var(--faint)}
+.tsw .e{font-size:.88rem;color:var(--muted)}
+.tsw .e em{font-style:normal;color:var(--ink)}
+.tsw .chip{justify-self:end}
+.js .rv:not(.in) :is(.axfill,.axmk){animation-play-state:paused}
+@media (max-width:860px){.typehero{grid-template-columns:minmax(0,1fr)}.typebadge{position:static}}
+@media (max-width:520px){.axline{grid-template-columns:1fr 1fr;gap:8px 8px;font-size:.8rem}.axline .l{text-align:left;grid-row:1;grid-column:1}.axline .r{text-align:right;grid-row:1;grid-column:2}.axline .track{grid-row:2;grid-column:1/-1}.ev{grid-template-columns:minmax(0,1fr) 60px 34px}.tsw{grid-template-columns:minmax(0,1fr) auto;gap:6px 10px}.tsw .e{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:reduce){.axmk,.axfill{animation:none}}
 </style>
 
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("ww-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
@@ -418,26 +465,27 @@ section{scroll-margin-top:24px}
       <a href="#overview"><span>01</span>Overview</a>
       <a href="#signature"><span>02</span>Signature traits</a>
       <a href="#personality"><span>03</span>Personality</a>
-      <a href="#thinking"><span>04</span>Thinking</a>
-      <a href="#experience"><span>05</span>Experience</a>
-      <a href="#strengths"><span>06</span>Strengths and gaps</a>
-      <a href="#thrive"><span>07</span>Where he thrives</a>
-      <a href="#compare"><span>08</span>Comparisons</a>
-      <a href="#growth"><span>09</span>Growth</a>
-      <a href="#sources"><span>10</span>Sources</a>
+      <a href="#type"><span>04</span>16-type: ENTJ</a>
+      <a href="#thinking"><span>05</span>Thinking</a>
+      <a href="#experience"><span>06</span>Experience</a>
+      <a href="#strengths"><span>07</span>Strengths and gaps</a>
+      <a href="#thrive"><span>08</span>Where he thrives</a>
+      <a href="#compare"><span>09</span>Comparisons</a>
+      <a href="#growth"><span>10</span>Growth</a>
+      <a href="#sources"><span>11</span>Sources</a>
     </nav>
     <p class="hint">Hover or tap any chart mark for detail. Cards with + open for more.</p>
   </aside>
 
   <main>
-  <div class="viewbar"><span class="eyebrow" id="viewlabel">Full report · 10 sections</span>
+  <div class="viewbar"><span class="eyebrow" id="viewlabel">Full report · 11 sections</span>
     <div class="toolbar" role="group" aria-label="Report view"><button class="seg" id="v-full" aria-pressed="true">Full report</button><button class="seg" id="v-quick" aria-pressed="false">Quick view</button><button class="seg icon" id="theme" aria-label="Colour theme: automatic" title="Colour theme"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg><span id="themelab">Auto</span></button></div></div>
 
   <section id="quick" class="panel" hidden>
     <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-end">
       <div class="head"><span class="eyebrow">Quick view · one-screen summary</span><h2>Wouter Willemse</h2>
         <p>Industrialisation Technician at CubeSpace Satellite Systems. A driven, calm, independent builder who turns messy technical work into running systems, with a direct style that can come across as blunt.</p></div>
-      <div class="chips"><span class="chip ac">5 assessments agree</span><span class="chip hi">Founder archetype · 86% fit</span></div>
+      <div class="chips"><span class="chip ac">5 assessments agree</span><span class="chip hi">Founder archetype · 86% fit</span><span class="chip ac">ENTJ-A · Commander</span></div>
     </div>
     <div class="qstats">
       <div class="qstat"><b>99th</b><span>Conscientiousness</span></div>
@@ -474,6 +522,7 @@ section{scroll-margin-top:24px}
           <dt>Field</dt><dd>Satellite hardware: magnetorquers, supplier industrialisation, production</dd>
           <dt>Age</dt><dd>24, working since age 13</dd>
           <dt>Training</dt><dd>Diploma in Electronic Engineering (NQF 6), with distinction · UCT Advanced Project Management, with distinction</dd>
+          <dt>Type</dt><dd><a href="#type" class="tlink">ENTJ-A, the Commander</a>, with an INTJ streak</dd>
           <dt>Languages</dt><dd>Afrikaans (home), English</dd>
         </dl>
       </div>
@@ -571,8 +620,60 @@ section{scroll-margin-top:24px}
     </div>
   </section>
 
+  <section id="type" class="panel">
+    <div class="head"><span class="eyebrow">04 · 16-type profile</span><h2>ENTJ-A, with an INTJ streak</h2>
+      <p>None of the five assessments is a 16-type test, so this reads the type from the scores that predict each letter. Research ties the four type letters to four of the Big Five traits, and 16Personalities builds its model on the Big Five, with a fifth Assertive or Turbulent letter for emotional steadiness. Open a letter to see the evidence behind it.</p></div>
+
+    <div class="typehero">
+      <div class="typebadge">
+        <span class="eyebrow">Best fit</span>
+        <b class="tcode" id="tcode">ENTJ-A</b>
+        <span class="tname" id="tname">Commander · Analyst group</span>
+        <div class="toolbar" role="group" aria-label="Compare with a type"><button class="seg" data-ty="ENTJ" aria-pressed="true">ENTJ</button><button class="seg" data-ty="INTJ" aria-pressed="false">INTJ</button></div>
+        <p class="small muted" id="tverdict"></p>
+      </div>
+      <div class="axes" id="axes"></div>
+    </div>
+
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-end">
+        <div class="head" style="gap:4px"><h3>What the type predicts, and what his tests show</h3>
+          <p class="small muted">The headline strengths and weaknesses 16Personalities lists for each type, checked against his scores.</p></div>
+        <div class="toolbar" id="tsf"><button class="seg" data-f="all" aria-pressed="true">All</button><button class="seg" data-f="s" aria-pressed="false">Strengths</button><button class="seg" data-f="w" aria-pressed="false">Weaknesses</button></div>
+      </div>
+      <div class="tsum" id="tsum"></div>
+      <div id="tsw"></div>
+    </div>
+
+    <div class="grid g3">
+      <div class="box sunk lift"><span class="eyebrow">Where he breaks the ENTJ mould</span>
+        <ul class="clean small">
+          <li><b>Structured on plans, loose on rules.</b> Conscientiousness 99th and Decisive 10, yet Rule following 1 and Detail conscious 3. He wants a plan and a decision, not a procedure.</li>
+          <li><b>A designer's eye.</b> Aesthetics 97th is unusual for the type and pulls him toward building and shaping, not only directing.</li>
+          <li><b>Driven by the work, not status.</b> Extrinsic motivation 10th on the Manager II: money and title come second to the problem itself.</li>
+        </ul></div>
+      <div class="box sunk lift"><span class="eyebrow">Lean into</span>
+        <ul class="clean good small">
+          <li>Roles that set direction and then execute: operations lead, new product introduction, founder</li>
+          <li>Turning a messy system into a plan with numbers, then driving it home</li>
+          <li>Persuading with evidence: suppliers, management, customers</li>
+          <li>Calm command when things go wrong</li>
+        </ul></div>
+      <div class="box sunk lift"><span class="eyebrow">Manage</span>
+        <ul class="clean warn small">
+          <li>Slow down for slower people: ask before deciding for them</li>
+          <li>Say the why, and acknowledge the person, before the critique</li>
+          <li>Hand detail, sign-off and compliance to a partner who owns them</li>
+          <li>Stress-test big bets; the confidence that drives him also over-reaches</li>
+        </ul></div>
+    </div>
+
+    <p class="tiny muted">How the letters are placed: each position is the plain average of the listed scores, converted to percentiles (a sten of 1 to 10 maps to roughly the 1st to 99th percentile), with scores reversed where the low end points to the other letter. 50 is the midpoint. Positions near 50 can flip on a retest, so the softest letters here are J (54) and E (66). Big Five links to type letters: McCrae and Costa (1989). Type descriptions: 16Personalities.</p>
+  </section>
+
+
   <section id="thinking" class="panel">
-    <div class="head"><span class="eyebrow">04 · Cognition and learning</span><h2>How he thinks</h2>
+    <div class="head"><span class="eyebrow">05 · Cognition and learning</span><h2>How he thinks</h2>
       <p>Two cognitive tests three years apart, plus a full academic record: a fast, numerical, spatial thinker who performs best on sustained real work.</p></div>
     <div class="grid g2">
       <div class="box"><h3>Aptitude against general adults</h3><p class="small muted">Resource Associates, 2025. Move across the curve to read any percentile.</p>
@@ -597,7 +698,7 @@ section{scroll-margin-top:24px}
   </section>
 
   <section id="experience" class="panel">
-    <div class="head"><span class="eyebrow">05 · Experience</span><h2>From toboggan marshal to satellite hardware</h2>
+    <div class="head"><span class="eyebrow">06 · Experience</span><h2>From toboggan marshal to satellite hardware</h2>
       <p>Eleven years of work, most of it alongside school and study. Drag the year slider to see what was running at once.</p></div>
     <div class="grid g4">
       <div class="box lift"><span class="num" style="font-family:var(--f-display);font-weight:800;font-size:1.8rem;line-height:1">13</span><b class="small">Age at first job</b><span class="tiny muted">2015</span></div>
@@ -623,7 +724,7 @@ section{scroll-margin-top:24px}
   </section>
 
   <section id="strengths" class="panel">
-    <div class="head"><span class="eyebrow">06 · Strengths and gaps</span><h2>What to rely on, what to manage</h2>
+    <div class="head"><span class="eyebrow">07 · Strengths and gaps</span><h2>What to rely on, what to manage</h2>
       <p>Squares show how many of the four sources support each item. Open any item for what it looks like in practice.</p></div>
     <div class="grid g2">
       <div class="box"><h3>Strengths</h3><div id="str"></div></div>
@@ -634,7 +735,7 @@ section{scroll-margin-top:24px}
   </section>
 
   <section id="thrive" class="panel">
-    <div class="head"><span class="eyebrow">07 · Fit</span><h2>The role and environment he thrives in</h2>
+    <div class="head"><span class="eyebrow">08 · Fit</span><h2>The role and environment he thrives in</h2>
       <p>Fit scores combine all five sources against what each role demands day to day. Open a role for the reasoning.</p></div>
     <div class="grid g2" style="align-items:start">
       <div class="box"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3>Role fit</h3>
@@ -682,7 +783,7 @@ section{scroll-margin-top:24px}
   </section>
 
   <section id="compare" class="panel">
-    <div class="head"><span class="eyebrow">08 · Comparisons</span><h2>Where he stands against others</h2>
+    <div class="head"><span class="eyebrow">09 · Comparisons</span><h2>Where he stands against others</h2>
       <p>If Wouter stood in a room with 99 other adults, this is where he would rank; his position is the red dot. Pick a trait and drag the slider to place yourself (green) beside him.</p></div>
     <div class="box"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline"><h3>Archetype match</h3><span class="tiny muted">Pick an archetype to compare its typical profile with Wouter's</span></div>
       <div class="archgrid"><div class="archlist" id="archlist"></div>
@@ -724,7 +825,7 @@ section{scroll-margin-top:24px}
   </section>
 
   <section id="growth" class="panel">
-    <div class="head"><span class="eyebrow">09 · Growth</span><h2>Things to consider, and people to study</h2>
+    <div class="head"><span class="eyebrow">10 · Growth</span><h2>Things to consider, and people to study</h2>
       <p>For Wouter to act on, and for a manager or mentor to support.</p></div>
     <div class="grid g3">
       <div class="box lift"><span class="chip ac" style="align-self:start">Priority 1</span><h3>Tact without losing candour</h3><p class="small">Keep the directness, add the care. Say why the point matters to the other person before making it. Ask one question before every critique.</p></div>
@@ -747,7 +848,7 @@ section{scroll-margin-top:24px}
   </section>
 
   <section id="sources" class="panel">
-    <div class="head"><span class="eyebrow">10 · Method</span><h2>Sources and limits</h2></div>
+    <div class="head"><span class="eyebrow">11 · Method</span><h2>Sources and limits</h2></div>
     <div class="tw"><table>
       <thead><tr><th>Source</th><th>Date</th><th>Measures</th><th>Norm group</th></tr></thead>
       <tbody>
@@ -1084,7 +1185,7 @@ chart("c-wksum",280,(s,W)=>{const tot={};wk.forEach(b=>{tot[b[3]]=(tot[b[3]]||0)
 
 /* view toggle */
 (function(){const vf=$("v-full"),vq=$("v-quick"),q=$("quick"),lab=$("viewlabel");
- function setView(quick){document.body.classList.toggle("quick",quick);q.hidden=!quick;vf.setAttribute("aria-pressed",!quick);vq.setAttribute("aria-pressed",quick);lab.textContent=quick?"Quick view · 1 screen":"Full report · 10 sections";hideTip();
+ function setView(quick){document.body.classList.toggle("quick",quick);q.hidden=!quick;vf.setAttribute("aria-pressed",!quick);vq.setAttribute("aria-pressed",quick);lab.textContent=quick?"Quick view · 1 screen":"Full report · 11 sections";hideTip();
   try{history.replaceState(null,"",quick?"#quick":"#overview");}catch(_){}scrollTo(0,0);if(!quick)setTimeout(()=>charts.forEach(f=>f()),30);}
  vf.addEventListener("click",()=>setView(false));vq.addEventListener("click",()=>setView(true));$("q-open").addEventListener("click",()=>setView(false));
  if(location.hash==="#quick")setView(true);addEventListener("hashchange",()=>{if(location.hash==="#quick")setView(true);});})();
@@ -1096,6 +1197,77 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{es.f
 links[0].classList.add("on");
 })();
 </script>
+<script>
+/* 16-type section: letter evidence and strengths/weaknesses check */
+(function(){
+const $=id=>document.getElementById(id);
+const st=s=>[0,1,4,11,23,40,60,77,89,96,99][s]; // sten to approximate percentile
+// each axis: [key, left pole, right pole, letters, evidence [label, source, value 0-100 toward RIGHT pole, shown value], note]
+const AX=[
+ ["Energy","Introverted","Extraverted",["I","E"],[
+  ["Extraversion","Big Five",93,"93rd"],["Outgoing","OPQ32",st(7),"7/10"],["Socially confident","OPQ32",st(6),"6/10"],["Extroversion","Manager II",76,"76th"],["Affiliative (needs company)","OPQ32",st(4),"4/10"]],
+  "Extravert in how he leads, persuades and takes charge (Assertiveness 99th). The introvert side shows in needing little company (Affiliative 4) and average warmth (Enthusiasm 53rd), which matches his own words: \"more an extravert, but I like alone time\". This is the INTJ streak."],
+ ["Mind","Observant","Intuitive",["S","N"],[
+  ["Openness","Big Five",99,"99th"],["Innovative","OPQ32",st(10),"10/10"],["Conventional (reversed)","OPQ32",100-st(1),"1/10"],["Conceptual","OPQ32",st(8),"8/10"],["Forward thinking","OPQ32",st(8),"8/10"],["Openness","Manager II",64,"64th"]],
+  "Very clear. He reaches for new methods, long-range plans and the idea behind the process, not the established way of doing it."],
+ ["Nature","Feeling","Thinking",["F","T"],[
+  ["Agreeableness (reversed)","Big Five",97,"3rd"],["Caring (reversed)","OPQ32",100-st(2),"2/10"],["Tough minded","OPQ32",st(10),"10/10"],["Agreeableness (reversed)","Manager II",51,"49th"]],
+  "Clear. Logic and the result come first; feelings are weighed but rarely decide. The Manager II reading is softer: day to day he is easier to work with than his Big Five score suggests."],
+ ["Tactics","Prospecting","Judging",["P","J"],[
+  ["Conscientiousness","Big Five",99,"99th"],["Decisive","OPQ32",st(10),"10/10"],["Orderliness","Manager II",76,"76th"],["Variety seeking (reversed)","OPQ32",100-st(6),"6/10"],["Detail conscious","OPQ32",st(3),"3/10"],["Rule following","OPQ32",st(1),"1/10"]],
+  "The split letter. Judging on plans, closure and fast decisions; Prospecting on rules and detail. Research ties this letter most closely to Conscientiousness, where he sits at the 99th percentile, so J is the better call."],
+ ["Identity","Turbulent","Assertive",["-T","-A"],[
+  ["Neuroticism (reversed)","Big Five",93,"7th"],["Worrying (reversed)","OPQ32",100-st(1),"1/10"],["Emotional stability","Manager II",76,"76th"],["Self-confidence","Manager II",90,"90th"],["Relaxed","OPQ32",st(5),"5/10"]],
+  "Clear. Calm under pressure, little worry and strong self-belief. Assertive types handle stress well; the trade-off is a tendency to over-trust their own read, which the 2025 report also flags."]
+];
+const avg=a=>Math.round(a.reduce((s,e)=>s+e[2],0)/a.length);
+const band=v=>{const d=Math.abs(v-50);return d<10?"slight":d<25?"moderate":d<40?"clear":"very clear";};
+const TY={ENTJ:{code:["E","N","T","J"],name:"Commander · Analyst group"},INTJ:{code:["I","N","T","J"],name:"Architect · Analyst group"}};
+const host=$("axes");const pos=AX.map(a=>avg(a[4]));
+AX.forEach((a,i)=>{const v=pos[i],right=v>=50;const d=document.createElement("details");d.className="ax";d.dataset.i=i;
+ const lo=Math.min(v,50),hi=Math.max(v,50);
+ d.innerHTML=`<summary><div class="axtop"><b>${a[0]} <span class="muted" style="font-weight:500">· ${a[3][right?1:0].replace("-","")}</span></b><span class="v"><strong>${v}</strong> · ${band(v)} ${right?a[2]:a[1]}</span></div>
+ <div class="axline"><span class="l${right?"":" won"}">${a[1]}</span><div class="track"><span class="axfill" style="left:${lo}%;width:${hi-lo}%;--o:${right?"left":"right"}"></span><span class="axmk" style="left:${v}%"></span></div><span class="r${right?" won":""}">${a[2]}</span></div></summary>
+ <div class="axev">${a[4].map(e=>`<div class="ev"><span>${e[0]} <span class="src">${e[1]}</span></span><span class="mini"><b style="width:${e[2]}%"></b></span><span class="n">${e[3]}</span></div>`).join("")}<p class="axnote">${a[5]}</p></div>`;
+ d.querySelector("summary").setAttribute("aria-label",`${a[0]}: ${v} out of 100 toward ${a[2]}, ${band(v)}. Open for evidence.`);
+ host.appendChild(d);});
+host.firstElementChild.open=true;
+const verdict={ENTJ:`All four letters match. Energy is the softest at 66, which is why INTJ also looks familiar.`,INTJ:`Three of four letters match. INTJ needs Energy below 50; his evidence puts it at 66, on the extravert side.`};
+function setType(t){document.querySelectorAll("[data-ty]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.ty===t));
+ const code=TY[t].code;$("tcode").innerHTML=code.map((c,i)=>{const mine=(pos[i]>=50?AX[i][3][1]:AX[i][3][0]);return c===mine?c:`<i>${c}</i>`;}).join("")+"-A";
+ $("tname").textContent=TY[t].name;$("tverdict").textContent=verdict[t];
+ host.querySelectorAll(".ax").forEach((d,i)=>{if(i>3){d.classList.remove("miss");return;}const mine=(pos[i]>=50?AX[i][3][1]:AX[i][3][0]);d.classList.toggle("miss",code[i]!==mine);});}
+document.querySelectorAll("[data-ty]").forEach(b=>b.addEventListener("click",()=>setType(b.dataset.ty)));setType("ENTJ");
+
+// strengths and weaknesses: [trait, type, s|w, evidence, verdict]
+const SW=[
+ ["Efficient","ENTJ","s","<em>Industriousness 98th</em>; hates wasted time; line-balancing work modelled <em>+50% output</em>.","Confirmed"],
+ ["Energetic","ENTJ","s","<em>Work drive 90th</em> (Manager II), Vigorous 6, working since age 13.","Confirmed"],
+ ["Self-confident","ENTJ","s","<em>Self-confidence 90th</em>, Neuroticism 7th, Worrying 1.","Confirmed"],
+ ["Strong-willed","ENTJ","s","<em>Achieving 10, Competitive 10</em>; finishes what he starts.","Confirmed"],
+ ["Strategic thinker","ENTJ","s","<em>Forward thinking 8</em>, Visionary leadership 90th, work complexity level 5 of 5.","Confirmed"],
+ ["Charismatic and inspiring","ENTJ","s","<em>Persuasive 10, Assertiveness 99th</em>, but Enthusiasm only 53rd: he moves people with logic and conviction more than warmth.","Partly"],
+ ["Independent","INTJ","s","<em>Independent minded 10</em>; prefers to decide alone once he has the facts.","Confirmed"],
+ ["Original and curious","INTJ","s","<em>Innovative 10, Intellect 97th</em>, Conventional 1.","Confirmed"],
+ ["Stubborn and dominant","ENTJ","w","<em>Controlling 8, Independent minded 10</em>; Manager II notes he can be stubborn; he names pushing his own approach as a habit.","Confirmed"],
+ ["Intolerant","ENTJ","w","<em>Agreeableness 3rd</em>; his top frustration is complacent or lazy colleagues.","Confirmed"],
+ ["Impatient","ENTJ","w","<em>Decisive 10</em>; waiting on other people is what slows him most.","Confirmed"],
+ ["Arrogant","ENTJ","w","Manager II flags <em>over-estimating his ability</em>; but Modest 5 and low impression management show no show-off streak.","Partly"],
+ ["Poor handling of emotions","ENTJ","w","Shows his own feelings openly (<em>Emotionally controlled 3</em>) but under-reads others' (<em>Caring 2</em>, Compassion 31st).","Partly"],
+ ["Cold and ruthless","ENTJ","w","<em>Caring 2</em> and Politeness 0th point this way; Democratic 7 and Managerial human relations 70th point the other.","Partly"],
+ ["Overly critical","INTJ","w","<em>Evaluative 7, Outspoken 8</em>; Politeness 0th means critique comes without cushioning.","Confirmed"],
+ ["Socially clueless","INTJ","w","Not seen: <em>Extraversion 93rd</em>, Socially confident 6, Outgoing 7. He reads rooms; he just doesn't always soften for them.","Not seen"]
+];
+const cls={Confirmed:"hi",Partly:"mid","Not seen":""};
+function drawSW(f){const h=$("tsw");h.innerHTML="";SW.filter(r=>f==="all"||r[2]===f).forEach(r=>{const d=document.createElement("div");d.className="tsw";
+  d.innerHTML=`<div class="t"><b>${r[0]}</b><span>${r[1]} · ${r[2]==="s"?"strength":"weakness"}</span></div><div class="e">${r[3]}</div><span class="chip ${cls[r[4]]}">${r[4]}</span>`;h.appendChild(d);});}
+const c={Confirmed:0,Partly:0,"Not seen":0};SW.forEach(r=>c[r[4]]++);
+$("tsum").innerHTML=`<span class="chip hi">${c.Confirmed} confirmed</span><span class="chip mid">${c.Partly} partly</span><span class="chip">${c["Not seen"]} not seen</span><span class="chip ac">of ${SW.length} type claims</span>`;
+document.querySelectorAll("#tsf .seg").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#tsf .seg").forEach(x=>x.setAttribute("aria-pressed",x===b));drawSW(b.dataset.f);}));
+drawSW("all");
+})();
+</script>
+
 <script>
 /* Rev G motion layer: reveals, in-view chart playback, count-ups, spotlight, glass nav centring, back-to-top, theme. */
 (function(){
